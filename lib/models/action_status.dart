@@ -1,0 +1,4 @@
+enum ActionStatus{
+  EDIT,
+  VIEW
+}
