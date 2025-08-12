@@ -17,12 +17,32 @@ class VoteChoice extends StatefulWidget {
 
 class VoteChoiceState extends State<VoteChoice> {
   bool isShowChoice2 = false;
+  bool isLoading = false;
   late VoteChoiceBlocs voteChoiceBlocs;
 
   @override
   void initState(){
     super.initState();
     this.voteChoiceBlocs = VoteChoiceBlocs(this.widget.vote);
+  }
+  
+  Future<void> onClickSubmitVote() async {
+    try {
+      this.setState(() {
+        this.isLoading = true;
+      });
+      await this.voteChoiceBlocs.submitVote(this.widget.vote);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Sukses Submit Penilaian",style: TextStyle(color: Colors.white),),duration: Duration(seconds: 2),backgroundColor: Colors.green));
+      this.setState(() {
+        this.isLoading = false;
+      });
+      Navigator.pop(this.context,true);
+    } catch(err){
+      this.setState(() {
+        this.isLoading = false;
+      });
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Gagal Submit Data ${err}",style: TextStyle(color: Colors.white),),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+    }
   }
 
   Widget showChoice2() {
@@ -74,12 +94,16 @@ class VoteChoiceState extends State<VoteChoice> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        TextButton.icon(
+        !this.isLoading?TextButton.icon(
             onPressed: () async {
-              //on submit
+              await this.onClickSubmitVote();
             },
             label: Text("Submit",style: TextStyle(color: Colors.white)),
             style: TextButton.styleFrom(backgroundColor: Colors.blue),
+        ):IconButton(
+            onPressed: null,
+            icon: CircularProgressIndicator(color: Colors.blue,strokeWidth: 2.0),
+            color: Colors.white
         )
       ]
     );

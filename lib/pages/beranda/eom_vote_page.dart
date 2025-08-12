@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sisolaki/blocs/beranda/eom_vote_blocs.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/eom/eom_candidate.dart';
@@ -40,21 +41,32 @@ class EomVoteState extends State<EomVotePage>{
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            Navigator.pop(this.context);
+            this.context.pop();
           },
-          icon: Icon(Icons.arrow_back_ios_new_sharp,color: Colors.black87),
+          icon: Icon(Icons.arrow_back_ios_new_sharp,color: Colors.white),
           color: Colors.transparent,
         ),
         title: RichText(
             text: TextSpan(
               text: "Voting Pegawai",
               style: TextStyle(
-                  color: Colors.black87,
+                  color: Colors.white,
                   fontSize: 16.0
               )
             )
         ),
         centerTitle: true,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  colors: [
+                    Colors.blue,Colors.green,Colors.orange
+                  ],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight
+              )
+          ),
+        ),
       ),
       body: SafeArea(
           child: SingleChildScrollView(

@@ -5,10 +5,14 @@ import 'package:sisolaki/models/action_status.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/eom/eom_vote.dart';
+import 'package:sisolaki/models/eom/penilaian360/eom_penilaian360.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/app_page.dart';
+import 'package:sisolaki/pages/beranda/admin/admin_page.dart';
 import 'package:sisolaki/pages/beranda/eom_page.dart';
 import 'package:sisolaki/pages/beranda/eom_vote_page.dart';
+import 'package:sisolaki/pages/beranda/penilaian360/eom_penilaian360_page.dart';
+import 'package:sisolaki/pages/beranda/penilaian360/questions_answer_page.dart';
 import 'package:sisolaki/pages/home_page.dart';
 import 'package:sisolaki/pages/login_page.dart';
 
@@ -60,6 +64,40 @@ var appRoute = GoRouter(
             EomPenilaian penilaian = extraData["penilaian"] as EomPenilaian;
             EomVoteDetails vote = extraData["vote"] as EomVoteDetails;
             return EomVotePage(authUser,pegawai,penilaian,vote);
+          }
+      ),
+      GoRoute(
+        path: "/eom_penilaian360",
+        name: "eom_penilaian360",
+        builder: (ctx,state) {
+              Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+              User authUser = extraData["user"] as User;
+              Pegawai pegawai = extraData["pegawai"] as Pegawai;
+              EomPenilaian penilaian = extraData["penilaian"] as EomPenilaian;
+              List<EomPenilaian360Details> penilaian360 = extraData["penilaian360"] as List<EomPenilaian360Details>;
+              return EomPenilaian360Page(authUser,pegawai,penilaian,penilaian360);
+        }
+      ),
+      GoRoute(
+          path: "/eom_penilaian360/item",
+          name: "eom_penilaian360/item",
+          builder: (ctx,state) {
+            Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+            User authUser = extraData["user"] as User;
+            Pegawai pegawai = extraData["pegawai"] as Pegawai;
+            EomPenilaian penilaian = extraData["penilaian"] as EomPenilaian;
+            EomPenilaian360Details penilaian360 = extraData["penilaian360"] as EomPenilaian360Details;
+            return QuestionsAnswerPage(authUser,pegawai,penilaian,penilaian360);
+          }
+      ),
+      GoRoute(
+          path: "/admin_page",
+          name: "admin_page",
+          builder: (ctx,state) {
+            Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+            User authUser = extraData["user"] as User;
+            Pegawai pegawai = extraData["pegawai"] as Pegawai;
+            return AdminPage(authUser,pegawai);
           }
       )
     ]

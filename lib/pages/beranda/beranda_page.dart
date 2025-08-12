@@ -46,7 +46,10 @@ class BerandaState extends State<BerandaPage> {
     }
     return FloatingActionButton(
         onPressed: () async {
-          //need implementations
+          this.context.push("/admin_page",extra: {
+            "user":this.authUser,
+            "pegawai":this.pegawai
+          });
         },
         child: Icon(Icons.admin_panel_settings,color: Colors.white),
         backgroundColor: Colors.blue,
