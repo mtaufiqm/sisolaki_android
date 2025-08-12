@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/eom_admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/left_drawer.dart';
 
 class AdminPage extends StatefulWidget {
@@ -46,6 +48,8 @@ class AdminState extends State<AdminPage> {
               icon: Icon(Icons.arrow_back_ios,color: Colors.white)
           )
         ],
+        title: RichText(text: TextSpan(text: "Admin Management Page",style: TextStyle(color: Colors.white,fontSize: 15.0))),
+        centerTitle: true,
         flexibleSpace: Container(
             decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -60,21 +64,29 @@ class AdminState extends State<AdminPage> {
       ),
       drawer: this.leftDrawer,
       body: SafeArea(
-          child: IndexedStack(
-            index: this.subMenuIndex,
-            children: [
-              Scaffold(
-                body: SafeArea(child: Center(child: Text("Penilaian 360"))),
+          child: MultiProvider(
+            providers: [
+              Provider<User>.value(
+                  value: this.widget.authUser
               ),
-              Scaffold(
-                body: SafeArea(child: Center(child: Text("Pegawai Page"))),
-              ),
-              Scaffold(
-                body: SafeArea(child: Center(child: Text("Tim Page"))),
+              Provider<Pegawai>.value(
+                  value: this.widget.pegawai
               )
-            ]
+            ],
+            child: IndexedStack(
+                index: this.subMenuIndex,
+                children: [
+                  EomAdminPage(),
+                  Scaffold(
+                    body: SafeArea(child: Center(child: Text("Pegawai Page"))),
+                  ),
+                  Scaffold(
+                    body: SafeArea(child: Center(child: Text("Tim Page"))),
+                  )
+                ]
+            )
           )
-      ),
+      )
     );
   }
 }

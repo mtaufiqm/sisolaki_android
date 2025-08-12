@@ -44,5 +44,11 @@ class EomStatus {
       other.id == id &&
       other.desc == desc;
   }
-
 }
+
+
+Map<int,String> eomStatusMap = {
+  0:"Belum Mulai",
+  1:"Aktif",
+  2:"Selesai"
+};

@@ -9,6 +9,7 @@ import 'package:sisolaki/models/eom/penilaian360/eom_penilaian360.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/app_page.dart';
 import 'package:sisolaki/pages/beranda/admin/admin_page.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/add_penilaian.dart';
 import 'package:sisolaki/pages/beranda/eom_page.dart';
 import 'package:sisolaki/pages/beranda/eom_vote_page.dart';
 import 'package:sisolaki/pages/beranda/penilaian360/eom_penilaian360_page.dart';
@@ -98,7 +99,19 @@ var appRoute = GoRouter(
             User authUser = extraData["user"] as User;
             Pegawai pegawai = extraData["pegawai"] as Pegawai;
             return AdminPage(authUser,pegawai);
-          }
+          },
+          routes: [
+            GoRoute(
+                path: "add_penilaian",
+                name: "add_penilaian",
+                builder: (ctx,state) {
+                  Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                  User authUser = extraData["user"] as User;
+                  Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                  return AddPenilaian(authUser,pegawai);
+                },
+            )
+          ]
       )
     ]
 );

@@ -170,8 +170,19 @@ class BerandaState extends State<BerandaPage> {
                                   itemCount: snapshot.data!.length,
                                   itemBuilder: (ctx3,index){
                                     EomPenilaian item = snapshot.data!.elementAt(index);
-                                    String monthName = monthNameMap[item.periode.split("-")[1]]??"Null";
-                                    String year = item.periode.split("-")[0];
+
+
+                                    String date = item.periode+"-01";
+                                    DateTime dateObject = DateTime.parse(date);
+                                    String month = DateFormat("MM").format(dateObject);
+                                    String monthName = monthNameMap[month]??"NULL";
+                                    String year = DateFormat("yyyy").format(dateObject);
+                                    DateTime startDateObject = DateTime.parse(item.start_date);
+                                    DateTime endDateObject = DateTime.parse(item.end_date);
+                                    String dayOfMonthStart = DateFormat("dd").format(startDateObject);
+                                    String monthStart = monthNameMap[DateFormat("MM").format(startDateObject)]??"?";
+                                    String dayOfMonthEnd = DateFormat("dd").format(endDateObject);
+                                    String monthEnd = monthNameMap[DateFormat("MM").format(endDateObject)]??"?";
                                     return GestureDetector(
                                       onTap: () async {
                                         await this.onClickItem(item);
@@ -199,7 +210,7 @@ class BerandaState extends State<BerandaPage> {
                                                   ),
                                                   const SizedBox(height: 4),
                                                   Text(
-                                                    "Periode ${DateFormat('dd-MM-yyyy').format(DateTime.parse(item.start_date))} Sampai ${DateFormat('dd-MM-yyyy').format(DateTime.parse(item.end_date))}",
+                                                    "Periode $dayOfMonthStart $monthStart - $dayOfMonthEnd $monthEnd",
                                                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                                       color: Colors.grey[700],
                                                     ),
