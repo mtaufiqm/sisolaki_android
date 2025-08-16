@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:sisolaki/blocs/beranda/admin/eom/detailsubmenu_blocs.dart';
 import 'package:sisolaki/helper/datetime_helper.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/eom/eom_candidate.dart';
+import 'package:sisolaki/models/eom/eom_data.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 
@@ -35,11 +37,62 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
   }
 
   Future<void> onClickDeleteCandidate(EomCandidateDetails item) async {
+    try {
+      await this.blocs.deleteCandidate(item.uuid!);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Berhasil menghapus kandidat ${item.pegawai?.p_fullname??''}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.green));
 
+      this.setState(() {
+        this.listCandidate = this.blocs.readAllCandidate(this.widget.penilaian.uuid!);
+      });
+
+    } catch(err){
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Gagal Menghapus Kandidat",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+      return;
+    }
   }
 
-  Future<void> onClickAddCandidate() async {
+  Widget showAddCandidateButton() {
+    if(this.widget.penilaian.status > 0){
+      return SizedBox();
+    }
+    return IconButton(
+      onPressed: () async {
+        await this.onClickAddCandidate();
+      },
+      icon: Icon(Icons.add,color: Colors.white),
+      style: IconButton.styleFrom(backgroundColor: Colors.blue),
+    );
+  }
 
+  Widget showDeleteCandidateButton(EomCandidateDetails item) {
+    if(this.widget.penilaian.status > 0){
+      return SizedBox();
+    }
+    return IconButton(
+      onPressed: () async {
+        await this.onClickDeleteCandidate(item);
+      },
+      icon: Icon(Icons.delete,color: Colors.white,size: 17.0),
+      style: TextButton.styleFrom(backgroundColor: Colors.red),
+    );
+  }
+
+
+  Future<void> onClickAddCandidate() async {
+    var result = await this.context.push<bool>(
+        "/admin_page/add_candidate",
+        extra: {
+          "user":this.widget.authUser,
+          "pegawai":this.widget.pegawai,
+          "penilaian":this.widget.penilaian
+        }
+    );
+    if(result == null || result == false){
+      return;
+    }
+    this.setState(() {
+      this.listCandidate = this.blocs.readAllCandidate(this.widget.penilaian.uuid!);
+    });
   }
 
   @override
@@ -170,13 +223,7 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
-                                      IconButton(
-                                          onPressed: () async {
-                                            await this.onClickAddCandidate();
-                                          },
-                                          icon: Icon(Icons.add,color: Colors.white),
-                                          style: IconButton.styleFrom(backgroundColor: Colors.blue),
-                                      )
+                                      this.showAddCandidateButton()
                                     ]
                                   ),
                                   const SizedBox(height: 10.0),
@@ -218,13 +265,13 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                                 ),
                                                 color: Colors.white,
                                                 clipBehavior: Clip.antiAlias,
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    // Title + Subtitle
-                                                    Padding(
-                                                      padding: const EdgeInsets.all(16.0),
-                                                      child: Column(
+                                                child: Padding(
+                                                  padding: const EdgeInsets.all(8.0),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      // Title + Subtitle
+                                                      Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
                                                           Text(
@@ -240,25 +287,65 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                                           ),
                                                         ],
                                                       ),
-                                                    ),
-                                                    // Actions
-                                                    Padding(
-                                                        padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                                                        child: Row(
-                                                          mainAxisAlignment: MainAxisAlignment.end,
+                                                      SizedBox(height: 5.0),
+                                                      Row(
+                                                          spacing: 5.0,
+                                                          mainAxisAlignment: MainAxisAlignment.start,
                                                           children: [
-                                                            IconButton(
-                                                              onPressed: () async {
-                                                                await this.onClickDeleteCandidate(item);
-                                                              },
-                                                              icon: Icon(Icons.delete,color: Colors.white,size: 17.0),
-                                                              style: TextButton.styleFrom(backgroundColor: Colors.red),
+                                                            Container(
+                                                                padding: const EdgeInsets.all(5.0),
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                                                  color: Colors.blue,
+                                                                ),
+                                                                child: RichText(
+                                                                    text: TextSpan(
+                                                                        text: "CKP : ${item.data!.ckp.roundToDouble()}",
+                                                                        style: TextStyle(fontSize: 15,color: Colors.white)
+                                                                    )
+                                                                )
+                                                            ),
+                                                            Container(
+                                                                padding: const EdgeInsets.all(5.0),
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                                                  color: Colors.blue,
+                                                                ),
+                                                                child: RichText(
+                                                                    text: TextSpan(
+                                                                        text: "KJK : ${item.data!.kjk.roundToDouble()}",
+                                                                        style: TextStyle(fontSize: 15,color: Colors.white)
+                                                                    )
+                                                                )
+                                                            ),
+                                                            Container(
+                                                                padding: const EdgeInsets.all(5.0),
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                                                  color: Colors.blue,
+                                                                ),
+                                                                child: RichText(
+                                                                    text: TextSpan(
+                                                                        text: "Vote : ${item.data!.vote.toInt()}",
+                                                                        style: TextStyle(fontSize: 15,color: Colors.white)
+                                                                    )
+                                                                )
                                                             )
-                                                          ],
-                                                        )
-                                                    ),
-                                                    const SizedBox(height: 10.0)
-                                                  ],
+                                                          ]
+                                                      ),
+                                                      // Actions
+                                                      Padding(
+                                                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                                          child: Row(
+                                                            mainAxisAlignment: MainAxisAlignment.end,
+                                                            children: [
+                                                              this.showDeleteCandidateButton(item)
+                                                            ],
+                                                          )
+                                                      ),
+                                                      const SizedBox(height: 5.0),
+                                                    ],
+                                                  ),
                                                 ),
                                               );
                                             }

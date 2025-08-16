@@ -69,6 +69,12 @@ class LeftDrawerState extends State<LeftDrawer> {
                 this.widget.updateSubMenu(2);
               },
             title: Text("Tim")
+          ),
+          ListTile(
+              onTap: () {
+                this.widget.updateSubMenu(3);
+              },
+              title: Text("User")
           )
         ]
       )

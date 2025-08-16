@@ -5,6 +5,7 @@ import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/eom_admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/left_drawer.dart';
+import 'package:sisolaki/pages/beranda/admin/user/user_admin_page.dart';
 
 class AdminPage extends StatefulWidget {
   User authUser;
@@ -82,7 +83,8 @@ class AdminState extends State<AdminPage> {
                   ),
                   Scaffold(
                     body: SafeArea(child: Center(child: Text("Tim Page"))),
-                  )
+                  ),
+                  UserAdminPage()
                 ]
             )
           )

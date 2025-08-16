@@ -9,7 +9,9 @@ import 'package:sisolaki/models/eom/penilaian360/eom_penilaian360.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/app_page.dart';
 import 'package:sisolaki/pages/beranda/admin/admin_page.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/add_candidate.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/add_penilaian.dart';
+import 'package:sisolaki/pages/beranda/admin/user/add_user.dart';
 import 'package:sisolaki/pages/beranda/eom_page.dart';
 import 'package:sisolaki/pages/beranda/eom_vote_page.dart';
 import 'package:sisolaki/pages/beranda/penilaian360/eom_penilaian360_page.dart';
@@ -110,8 +112,29 @@ var appRoute = GoRouter(
                   Pegawai pegawai = extraData["pegawai"] as Pegawai;
                   return AddPenilaian(authUser,pegawai);
                 },
+            ),
+            GoRoute(
+              path: "add_candidate",
+              name: "add_candidate",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                EomPenilaian penilaian = extraData["penilaian"] as EomPenilaian;
+                return AddCandidate(authUser, pegawai, penilaian);
+              },
+            ),
+            GoRoute(
+              path: "add_user",
+              name: "add_user",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                return AddUser();
+              },
             )
           ]
-      )
+      ),
     ]
 );

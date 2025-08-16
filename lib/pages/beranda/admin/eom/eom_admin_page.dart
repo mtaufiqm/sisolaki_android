@@ -42,7 +42,69 @@ class EomAdminState extends State<EomAdminPage> {
   }
   
   Future<void> onClickDelete(EomPenilaian object) async {
-    
+    try {
+      var result = await showDialog<bool>(
+          context: this.context,
+          builder: (ctx) {
+            return AlertDialog(
+                title: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        text: "Hapus Penilaian",
+                        style: TextStyle(color: Colors.black87,fontSize: 15.0,fontWeight: FontWeight.bold),
+                      )
+                  ),
+                ),
+                titlePadding: EdgeInsets.all(7.0),
+                content: Padding(
+                    padding: EdgeInsets.all(15.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          child: RichText(
+                              text: TextSpan(
+                                text: "Yakin ingin menghapus penilaian ini?",
+                                style: TextStyle(color: Colors.black87,fontSize: 15.0),
+                              )
+                          )
+                        )
+                      ]
+                    )
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () async {
+                      this.context.pop(false);
+                    },
+                    child: Text("Batalkan",style: TextStyle(color: Colors.white)),
+                    style: TextButton.styleFrom(backgroundColor: Colors.black87),
+                  ),
+                  SizedBox(width: 5.0),
+                  TextButton(
+                    onPressed: () async {
+                      this.context.pop(true);
+                    },
+                    child: Text("Yakin",style: TextStyle(color: Colors.white)),
+                    style: TextButton.styleFrom(backgroundColor: Colors.green),
+                  )
+                ]
+            );
+          }
+      );
+      if(result == null || result == false){
+        return;
+      }
+      await this.adminBlocs.deletePenilaian(object.uuid!);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Sukses Hapus Penilaian Periode ${object.periode}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.green));
+      this.setState(() {
+        this.listPenilaian = this.adminBlocs.getAllPenilaian();
+      });
+    } catch(err){
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Gagal Hapus Penilaian Periode ${object.periode}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+    }
   }
 
   Future<void> onClickAddButton() async {
@@ -56,6 +118,9 @@ class EomAdminState extends State<EomAdminPage> {
     if(result == null || result == false){
       return;
     }
+    this.setState(() {
+      this.listPenilaian =  this.adminBlocs.getAllPenilaian();
+    });
   }
 
 

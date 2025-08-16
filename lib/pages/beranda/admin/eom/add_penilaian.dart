@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
+import 'package:sisolaki/blocs/beranda/admin/eom/add_penilaian_blocs.dart';
 import 'package:sisolaki/models/auth/user.dart';
+import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 
 class AddPenilaian extends StatefulWidget {
@@ -21,6 +24,55 @@ class AddPenilaianState extends State<AddPenilaian> {
   TextEditingController dateController = TextEditingController();
   TextEditingController startDateController = TextEditingController();
   TextEditingController endDateController = TextEditingController();
+  bool isSubmitLoading = false;
+  late AddPenilaianBlocs blocs;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    this.blocs = AddPenilaianBlocs();
+
+  }
+
+
+  Future<void> onClickAddButton() async {
+    //verif data
+    try {
+      this.setState(() {
+        this.isSubmitLoading = true;
+      });
+      var cleanDatePeriode = this.dateController.text.trim();
+      var cleanStartDate = this.startDateController.text.trim();
+      var cleanEndDate = this.endDateController.text.trim();
+      if(cleanDatePeriode.isEmpty || cleanStartDate.isEmpty || cleanEndDate.isEmpty) {
+        ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Pastikan Isian Seudah Terisi Semua",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+        this.setState(() {
+          this.isSubmitLoading = false;
+        });
+        return;
+      }
+      EomPenilaian newInput = EomPenilaian(
+        periode: cleanDatePeriode,
+        start_date: cleanStartDate,
+        end_date: cleanEndDate,
+        status: 0
+      );
+      //if its clean, continue it
+      await this.blocs.addPenilaian(newInput);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Sukses Input Periode ${cleanDatePeriode}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.green));
+      this.setState(() {
+        this.isSubmitLoading = false;
+      });
+      this.context.pop(true);
+    } catch(err){
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Terjadi Error ${err}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+      this.setState(() {
+        this.isSubmitLoading = false;
+      });
+      return;
+    }
+  }
 
   @override
   Widget build(BuildContext ctx) {
@@ -221,13 +273,17 @@ class AddPenilaianState extends State<AddPenilaian> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
+                                this.isSubmitLoading?IconButton(
+                                    onPressed: null,
+                                    icon: CircularProgressIndicator(color: Colors.blue,strokeWidth: 2.0)
+                                ):
                                 TextButton.icon(
-                                    onPressed: () async {
-
-                                    },
-                                    label: Text("Tambah",style: TextStyle(color: Colors.blue)),
-                                    icon: Icon(Icons.send,color: Colors.blue),
-                                    style: TextButton.styleFrom(backgroundColor: Colors.white),
+                                  onPressed: () async {
+                                    await this.onClickAddButton();
+                                  },
+                                  label: Text("Tambah",style: TextStyle(color: Colors.blue)),
+                                  icon: Icon(Icons.send,color: Colors.blue),
+                                  style: TextButton.styleFrom(backgroundColor: Colors.white),
                                 )
                               ]
                             )

@@ -1,9 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-import 'package:collection/collection.dart';
+import 'package:sisolaki/models/pegawai/tim_pegawai.dart';
 
-import 'package:sisolaki/models/pegawai/pegawai.dart';
 
 class Tim {
   String? uuid;
@@ -43,78 +42,25 @@ class Tim {
     );
   }
 
+  factory Tim.fromDbPrefix(Map<String, dynamic> map, String prefix) {
+    return Tim(
+        uuid: map['${prefix}_uuid'] != null ? map['${prefix}_uuid'] as String : null,
+        title: map['${prefix}_title'] as String,
+        desc: map['${prefix}_desc'] as String
+    );
+  }
+
   @override
   String toString() => 'Tim(uuid: $uuid, title: $title, desc: $desc)';
 
   @override
   bool operator ==(covariant Tim other) {
     if (identical(this, other)) return true;
-  
-    return 
+
+    return
       other.uuid == uuid &&
-      other.title == title &&
-      other.desc == desc;
-  }
-}
-
-class TimWithPegawai {
-  String? uuid;
-  String title;
-  String desc;
-  List<Pegawai> pegawai = [];
-  TimWithPegawai({
-    this.uuid,
-    required this.title,
-    required this.desc,
-    required this.pegawai,
-  });
-
-  TimWithPegawai copyWith({
-    String? uuid,
-    String? title,
-    String? desc,
-    List<Pegawai>? pegawai,
-  }) {
-    return TimWithPegawai(
-      uuid: uuid ?? this.uuid,
-      title: title ?? this.title,
-      desc: desc ?? this.desc,
-      pegawai: pegawai ?? this.pegawai,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'uuid': uuid,
-      'title': title,
-      'desc': desc,
-      'pegawai': pegawai.map((x) => x.toJson()).toList(),
-    };
-  }
-
-  factory TimWithPegawai.fromJson(Map<String, dynamic> map) {
-    return TimWithPegawai(
-      uuid: map['uuid'] != null ? map['uuid'] as String : null,
-      title: map['title'] as String,
-      desc: map['desc'] as String,
-      pegawai: List<Pegawai>.from((map['pegawai'] as List<dynamic>).map<Pegawai>((x) => Pegawai.fromJson(x as Map<String,dynamic>))),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'TimWithPegawai(uuid: $uuid, title: $title, desc: $desc, pegawai: $pegawai)';
-  }
-
-  @override
-  bool operator ==(covariant TimWithPegawai other) {
-    if (identical(this, other)) return true;
-    final listEquals = const DeepCollectionEquality().equals;
-    return 
-      other.uuid == uuid &&
-      other.title == title &&
-      other.desc == desc &&
-      listEquals(other.pegawai, pegawai);
+          other.title == title &&
+          other.desc == desc;
   }
 }
 
@@ -162,13 +108,76 @@ class TimDetails {
   @override
   bool operator ==(covariant TimDetails other) {
     if (identical(this, other)) return true;
-  
-    return 
+
+    return
       other.tim_uuid == tim_uuid &&
-      other.tim_title == tim_title &&
-      other.tim_desc == tim_desc;
+          other.tim_title == tim_title &&
+          other.tim_desc == tim_desc;
   }
 
   @override
   int get hashCode => tim_uuid.hashCode ^ tim_title.hashCode ^ tim_desc.hashCode;
+}
+
+
+
+class TimWithPegawai {
+  String? uuid;
+  String title;
+  String desc;
+  List<TimPegawai> pegawai = [];
+  TimWithPegawai({
+    this.uuid,
+    required this.title,
+    required this.desc,
+    required this.pegawai,
+  });
+
+  TimWithPegawai copyWith({
+    String? uuid,
+    String? title,
+    String? desc,
+    List<TimPegawai>? pegawai,
+  }) {
+    return TimWithPegawai(
+      uuid: uuid ?? this.uuid,
+      title: title ?? this.title,
+      desc: desc ?? this.desc,
+      pegawai: pegawai ?? this.pegawai,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return <String, dynamic>{
+      'uuid': uuid,
+      'title': title,
+      'desc': desc,
+      'pegawai': pegawai.map((x) => x.toJson()).toList(),
+    };
+  }
+
+  factory TimWithPegawai.fromJson(Map<String, dynamic> map) {
+    return TimWithPegawai(
+      uuid: map['uuid'] != null ? map['uuid'] as String : null,
+      title: map['title'] as String,
+      desc: map['desc'] as String,
+      pegawai: List<TimPegawai>.from((map['pegawai'] as List<dynamic>).map<TimPegawai>((x) => TimPegawai.fromJson(x as Map<String,dynamic>))),
+    );
+  }
+
+  factory TimWithPegawai.fromDb(Map<String, dynamic> map) {
+    return TimWithPegawai(
+        uuid: map['uuid'] != null ? map['uuid'] as String : null,
+        title: map['title'] as String,
+        desc: map['desc'] as String,
+        pegawai: []
+    );
+  }
+
+  @override
+  String toString() {
+    return 'TimWithPegawai(uuid: $uuid, title: $title, desc: $desc, pegawai: $pegawai)';
+  }
+
+
 }

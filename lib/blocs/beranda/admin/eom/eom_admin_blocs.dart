@@ -10,4 +10,8 @@ class EomAdminBlocs {
   Future<List<EomPenilaian>> getAllPenilaian() async {
     return this.penilaianRepo.readAll();
   }
+
+  Future<void> deletePenilaian(String uuid) async {
+    return this.penilaianRepo.delete(uuid);
+  }
 }
