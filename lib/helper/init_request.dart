@@ -3,7 +3,7 @@ import 'package:http/http.dart' as ht;
 import 'package:sisolaki/helper/local_storage.dart';
 
 class InitRequest{
-  static String baseUrl = "http://10.0.2.2:8080";
+  static String baseUrl = "https://sisolaki.bpsluwu.id";
   static ht.Client httpClient = ht.Client();
   static Future<ht.Response> get(String path) async {
     String bearerHeader = (await LocalStorage.getStorage().read(key:"jwt"))??"";

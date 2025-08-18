@@ -64,12 +64,141 @@ class BerandaState extends State<BerandaPage> {
       "penilaian":item
     });
   }
-  
+
+  Future<void> onClickInfoButton() async {
+    var result = await showDialog<bool>(
+        context: context,
+        builder: (ctx) {
+          return SimpleDialog(
+              backgroundColor: Colors.white,
+              title: Container(
+                decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.all(Radius.circular(20.0))
+                ),
+                child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Padding(
+                            padding: EdgeInsets.all(5.0),
+                            child: Text("Tentang Aplikasi",style: TextStyle(fontSize: 16.0,color: Colors.white))
+                        ),
+                      )
+                    ]
+                ),
+              ),
+              children: [
+                SizedBox(
+                  height: MediaQuery.of(this.context).size.height*0.5,
+                  width: MediaQuery.of(this.context).size.width*0.8,
+                  child: SingleChildScrollView(
+                    child: Padding(
+                        padding: const EdgeInsets.all(15.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 10.0,
+                              children: [
+                                Container(
+                                    padding: const EdgeInsets.all(5.0),
+                                    decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                                      color: Colors.blue[800],
+                                    ),
+                                    child: RichText(
+                                        text: TextSpan(
+                                            text: "Apa Itu SISOLAKI?",
+                                            style: TextStyle(fontSize: 15,color: Colors.white)
+                                        )
+                                    )
+                                ),
+                                Flexible(
+                                    child: RichText(
+                                        text: TextSpan(
+                                            children: [
+                                              TextSpan(
+                                                text: "si-so-la-ki merupakan singkatan dari"
+                                              ),
+                                              TextSpan(
+                                                text: "\n\"Sistem Informasi Online Laporan Kinerja Pegawai\"",
+                                                style: TextStyle(fontWeight: FontWeight.bold)
+                                              )
+                                            ],
+                                            style: TextStyle(fontSize: 13.0,color: Colors.black87)
+                                        )
+                                    )
+                                )
+                              ]
+                            ),
+                            SizedBox(height: 15.0),
+                            Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 10.0,
+                                children: [
+                                  Container(
+                                      padding: const EdgeInsets.all(5.0),
+                                      decoration: BoxDecoration(
+                                        borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                                        color: Colors.red[800],
+                                      ),
+                                      child: RichText(
+                                          text: TextSpan(
+                                              text: "Pengembangan",
+                                              style: TextStyle(fontSize: 15,color: Colors.white)
+                                          )
+                                      )
+                                  ),
+                                  Flexible(
+                                      child: RichText(
+                                          text: TextSpan(
+                                              text: "Aplikasi ini dikembangkan oleh Tim SDM BPS Provinsi Sulawesi Selatan",
+                                              style: TextStyle(fontSize: 13.0,color: Colors.black87)
+                                          )
+                                      )
+                                  ),
+                                  SizedBox(height: 15),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      RichText(
+                                          text: TextSpan(
+                                            text: "Made with ❤︎ by ATA Team",
+                                            style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                          )
+                                      )
+                                    ]
+                                  )
+                                ]
+                            )
+                          ]
+                        )
+                    ),
+                  )
+                )
+              ]
+          );
+        }
+    );
+  }
 
   @override
   Widget build(BuildContext ctx) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          IconButton(
+              onPressed: () {
+                this.onClickInfoButton();
+              },
+              icon: Icon(Icons.info_outline,color: Colors.blue,size: 27.0)
+          )
+        ],
+      ),
       body: SafeArea(
           child: SingleChildScrollView(
             child: Column(

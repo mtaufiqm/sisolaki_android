@@ -11,6 +11,7 @@ import 'package:sisolaki/pages/app_page.dart';
 import 'package:sisolaki/pages/beranda/admin/admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/add_candidate.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/add_penilaian.dart';
+import 'package:sisolaki/pages/beranda/admin/pegawai/pegawai_detail_page.dart';
 import 'package:sisolaki/pages/beranda/admin/user/add_user.dart';
 import 'package:sisolaki/pages/beranda/eom_page.dart';
 import 'package:sisolaki/pages/beranda/eom_vote_page.dart';
@@ -132,6 +133,17 @@ var appRoute = GoRouter(
                 User authUser = extraData["user"] as User;
                 Pegawai pegawai = extraData["pegawai"] as Pegawai;
                 return AddUser();
+              },
+            ),
+            GoRoute(
+              path: "pegawai_detail",
+              name: "pegawai_detail",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                Pegawai selected_pegawai = extraData["selected_pegawai"] as Pegawai;
+                return PegawaiDetailPage(authUser: authUser, pegawai: pegawai, selectedPegawai: selected_pegawai);
               },
             )
           ]

@@ -2,10 +2,12 @@ import 'dart:convert';
 
 import 'package:sisolaki/helper/init_request.dart';
 import 'package:sisolaki/models/pegawai/tim.dart';
+import 'package:sisolaki/models/pegawai/tim_pegawai.dart';
 
 class TimRepo {
   final String readAllUrl = "/api/tim";
   final String readDetailsByUuidUrl = "/api/tim/item/#1";
+  final String insertTimSpesificToSpesificPegawaiUrl = "/api/pegawai/item/#1/tim";
 
   Future<List<Tim>> readAll() async {
     var response = await InitRequest.get(this.readAllUrl);
@@ -37,16 +39,25 @@ class TimRepo {
     } catch(err){
       throw Exception(err);
     }
-
   }
 
   Future<void> insert(Tim object) async {
 
   }
+
   Future<void> delete(dynamic id) async {
 
   }
   Future<Tim> update(dynamic id,Tim object) async {
     return object;
+  }
+
+  Future<void> insertTimToSpesificPegawai(String pegawai, TimPegawaiDTO tim) async {
+    var response = await InitRequest.post(this.insertTimSpesificToSpesificPegawaiUrl.replaceFirst("#1", pegawai),tim);
+    InitRequest.handleError(response);
+    try {
+    } catch(err){
+      throw Exception(err);
+    }
   }
 }

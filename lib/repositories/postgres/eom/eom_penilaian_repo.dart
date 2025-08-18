@@ -7,6 +7,7 @@ class EomPenilaianRepo {
   final String readAllPenilaian = "/api/eom_penilaian";
   final String addPenilaianUrl = "/api/eom_penilaian";
   final String deletePenilaianUrl = "/api/eom_penilaian/item/#1";
+  final String startPenilaianUrl = "/api/eom_penilaian/item/#1/start";
 
   Future<List<EomPenilaian>> readAll() async {
     var response = await InitRequest.get(this.readAllPenilaian);
@@ -36,6 +37,16 @@ class EomPenilaianRepo {
     var response = await InitRequest.delete(this.deletePenilaianUrl.replaceFirst("#1", uuid));
     InitRequest.handleError(response);
     return;
+  }
+
+  Future<EomPenilaian> start(String uuid) async {
+    var response = await InitRequest.post(this.startPenilaianUrl.replaceFirst("#1", uuid),{});
+    InitRequest.handleError(response);
+    var jsonBody = jsonDecode(response.body);
+    if(!(jsonBody is Map<String,dynamic>)){
+      throw Exception("Invalid JSON Body");
+    }
+    return EomPenilaian.fromJson(jsonBody);
   }
 
   // Future<T> read(dynamic id);

@@ -166,11 +166,18 @@ class QuestionsAnswerState extends State<QuestionsAnswerPage> {
                                                               spacing: 5.0,
                                                               mainAxisSize: MainAxisSize.min ,
                                                               children: [
-                                                                RichText(
-                                                                    text: TextSpan(
-                                                                        text: "${item.tag} ${item.title}",
-                                                                        style: TextStyle(color:Colors.black87)
-                                                                    )
+                                                                Row(
+                                                                  mainAxisAlignment: MainAxisAlignment.start,
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: RichText(
+                                                                            textAlign: TextAlign.start,
+                                                                            text: TextSpan(
+                                                                                text: "${item.tag} ${item.title}",
+                                                                                style: TextStyle(color:Colors.black87)
+                                                                            )
+                                                                        )),
+                                                                  ],
                                                                 ),
                                                                 StarRating(
                                                                   starCount: 6,

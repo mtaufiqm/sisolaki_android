@@ -28,12 +28,86 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
   ScrollController scrollController = ScrollController();
   late DetailsSubMenuBlocs blocs;
   late Future<List<EomCandidateDetails>> listCandidate;
+  late Future<List<VoteResult>> listResult;
+  bool onStartLoading = false;
+  bool showResult = false;
 
   @override
   void initState() {
     super.initState();
     this.blocs = DetailsSubMenuBlocs();
     this.listCandidate = this.blocs.readAllCandidate(this.widget.penilaian.uuid!);
+  }
+
+  Future<void> onClickStartButton() async {
+    try {
+      var result = await showDialog<bool>(
+          context: this.context,
+          builder: (ctx) {
+            return AlertDialog(
+                title: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        text: "Konfirmasi",
+                        style: TextStyle(color: Colors.black87,fontSize: 15.0,fontWeight: FontWeight.bold),
+                      )
+                  ),
+                ),
+                titlePadding: EdgeInsets.all(7.0),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                        padding: EdgeInsets.all(15.0),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: RichText(
+                                      text: TextSpan(
+                                        text: "Yakin ingin memulai penilaian?, \n\njika telah dimulai penilaian tidak dapat dikembalikan (hanya dapat di hapus). \n\nPastikan telah memilih Calon Kandidat",
+                                        style: TextStyle(color: Colors.black87,fontSize: 15.0),
+                                      )
+                                  )
+                              )
+                            ]
+                        )
+                    )
+                  ],
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () async {
+                      this.context.pop(false);
+                    },
+                    child: Text("Batalkan",style: TextStyle(color: Colors.white)),
+                    style: TextButton.styleFrom(backgroundColor: Colors.black87),
+                  ),
+                  SizedBox(width: 5.0),
+                  TextButton(
+                    onPressed: () async {
+                      this.context.pop(true);
+                    },
+                    child: Text("Yakin",style: TextStyle(color: Colors.white)),
+                    style: TextButton.styleFrom(backgroundColor: Colors.green),
+                  )
+                ]
+            );
+          }
+      );
+      if(result == null || result == false){
+        return;
+      }
+      await this.blocs.startPenilaian(this.widget.penilaian.uuid!);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Berhasil memulai penilaian",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.green));
+      this.context.pop(true);
+      return;
+    } catch(err){
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Gagal Memulai Penilaian ${err}",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
+      return;
+    }
   }
 
   Future<void> onClickDeleteCandidate(EomCandidateDetails item) async {
@@ -77,6 +151,131 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
     );
   }
 
+  Widget showStartButton() {
+    if(this.widget.penilaian.status != 0){
+      return SizedBox();
+    }
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        TextButton.icon(
+            onPressed: () async {
+              await this.onClickStartButton();
+            },
+            label: Text("Mulai",style: TextStyle(color: Colors.white)),
+            style: TextButton.styleFrom(backgroundColor: Colors.green),
+            icon: Icon(Icons.not_started,color: Colors.white),
+        )
+      ]
+    );
+  }
+
+  Widget showResultCard() {
+    if(!this.showResult){
+      return SizedBox();
+    }
+    this.listResult = this.blocs.getResult(this.widget.penilaian.uuid!);
+    return FutureBuilder(
+        future: this.listResult,
+        builder: (ctx,snapshot) {
+          if(snapshot.hasError || snapshot.data == null){
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: 17.0,width: 17.0,child: CircularProgressIndicator(color: Colors.blue,strokeWidth: 2.0))
+              ],
+            );
+          }
+          if(snapshot.data!.length == 0){
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                RichText(
+                    text: TextSpan(
+                        text: "Tidak Ada Data",
+                        style: TextStyle(color: Colors.black87,fontSize: 14.0)
+                    )
+                )
+              ],
+            );
+          }
+          return ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: snapshot.data!.length,
+              itemBuilder: (ctx3,index){
+                VoteResult item = snapshot.data!.elementAt(index);
+                return Card(
+                  margin: const EdgeInsets.symmetric(vertical: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  color: Colors.white,
+                  clipBehavior: Clip.antiAlias,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Title + Subtitle
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                                "${item.candidate.pegawai?.p_fullname_with_title}",
+                                style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18.0)
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 5.0),
+                        Row(
+                            spacing: 5.0,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                  padding: const EdgeInsets.all(5.0),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                    color: Colors.blue,
+                                  ),
+                                  child: RichText(
+                                      text: TextSpan(
+                                          text: "Average : ${item.average.toStringAsFixed(3)}",
+                                          style: TextStyle(fontSize: 15,color: Colors.white)
+                                      )
+                                  )
+                              )
+                            ]
+                        ),
+                        const SizedBox(height: 5.0),
+                      ],
+                    ),
+                  ),
+                );
+              });
+        });
+  }
+
+
+  Widget showResultButton() {
+    if(this.widget.penilaian.status <= 0){
+      return SizedBox();
+    }
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        TextButton(
+            onPressed: () async {
+              this.setState(() {
+                this.showResult = !this.showResult;
+              });
+            },
+            child: Text("Lihat Hasil",style: TextStyle(color: Colors.white)),
+            style: TextButton.styleFrom(backgroundColor: Colors.black87),
+        )
+      ]
+    );
+  }
 
   Future<void> onClickAddCandidate() async {
     var result = await this.context.push<bool>(
@@ -317,19 +516,6 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                                                         style: TextStyle(fontSize: 15,color: Colors.white)
                                                                     )
                                                                 )
-                                                            ),
-                                                            Container(
-                                                                padding: const EdgeInsets.all(5.0),
-                                                                decoration: BoxDecoration(
-                                                                  borderRadius: BorderRadius.all(Radius.circular(5.0)),
-                                                                  color: Colors.blue,
-                                                                ),
-                                                                child: RichText(
-                                                                    text: TextSpan(
-                                                                        text: "Vote : ${item.data!.vote.toInt()}",
-                                                                        style: TextStyle(fontSize: 15,color: Colors.white)
-                                                                    )
-                                                                )
                                                             )
                                                           ]
                                                       ),
@@ -355,7 +541,11 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                 ]
                             )
                         )
-                    )
+                    ),
+                    SizedBox(height: 10.0),
+                    this.showResultButton(),
+                    this.showResultCard(),
+                    this.showStartButton()
                   ]
               )
           )

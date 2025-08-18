@@ -48,3 +48,9 @@ class StatusPegawai {
       other.desc == desc;
   }
 }
+
+Map<int,String> mapStatusPegawai = {
+  0:"Aktif",
+  1:"Pensiun",
+  2:"Pindah"
+};

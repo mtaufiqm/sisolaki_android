@@ -15,10 +15,18 @@ class DetailsSubMenuBlocs {
   }
 
   Future<void> deleteCandidate(String candidate_uuid) async {
-    this.eomCandidateRepo.delete(candidate_uuid);
+    await this.eomCandidateRepo.delete(candidate_uuid);
   }
 
   Future<EomData> getDataByCandidateUuid(String candidate_uuid) async {
     return await this.eomDataRepo.getByCandidateUuid(candidate_uuid);
+  }
+
+  Future<EomPenilaian> startPenilaian(String penilaian) async {
+    return await this.eomPenilaianRepo.start(penilaian);
+  }
+
+  Future<List<VoteResult>> getResult(String penilaian) async {
+    return await this.eomCandidateRepo.getResultByPenilaian(penilaian);
   }
 }

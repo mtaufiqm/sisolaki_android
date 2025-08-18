@@ -39,6 +39,12 @@ class EomAdminState extends State<EomAdminPage> {
           return EomItemPage(this.authUser,this.pegawai,object);
         }
     );
+    if(result == null || result == false){
+      return;
+    }
+    this.setState(() {
+      this.listPenilaian = this.adminBlocs.getAllPenilaian();
+    });
   }
   
   Future<void> onClickDelete(EomPenilaian object) async {
