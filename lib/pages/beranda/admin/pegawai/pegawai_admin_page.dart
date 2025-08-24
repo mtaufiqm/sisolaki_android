@@ -44,6 +44,9 @@ class PegawaiAdminState extends State<PegawaiAdminPage> {
     this.allPegawai = this.blocs.getAllPegawai();
   }
 
+  Future<void> onClickDeletePegawai(Pegawai selectedPegawai) async {
+    ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("There is no implementations",style: TextStyle(color: Colors.white)),backgroundColor: Colors.red,duration: Duration(seconds: 2)));
+  }
   Future<void> onClickEditStatusPegawai(Pegawai pegawai) async {
     try {
       var result = await showDialog<int>(
@@ -232,7 +235,7 @@ class PegawaiAdminState extends State<PegawaiAdminPage> {
                                                   IconButton(
                                                     constraints: BoxConstraints(maxHeight: 30.0,maxWidth: 30.0),
                                                     onPressed: () async {
-
+                                                      await this.onClickDeletePegawai(item);
                                                     },
                                                     padding: EdgeInsets.all(5),
                                                     icon: Icon(Icons.delete,color: Colors.white),

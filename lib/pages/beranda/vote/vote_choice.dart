@@ -58,6 +58,7 @@ class VoteChoiceState extends State<VoteChoice> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: "Pilihan 2",
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -115,18 +116,21 @@ class VoteChoiceState extends State<VoteChoice> {
     return Column(
       children: [
         DropdownButtonFormField<String>(
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: "Pilihan 1",
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
             fillColor: Colors.grey[100],
+
           ),
           value: this.voteChoiceBlocs.choice1Controller.text.isEmpty?null:this.voteChoiceBlocs.choice1Controller.text,
+          style: TextStyle(color: Colors.black87,fontSize: 15.0,overflow: TextOverflow.ellipsis),
           icon: const Icon(Icons.arrow_drop_down, size: 28),
           items: this.widget.listCandidate
               .map((item) => DropdownMenuItem<String>(
             value: item.pegawai!.p_uuid!,
-            child: RichText(text: TextSpan(text: "${item.pegawai!.p_fullname!} (Tim ${item.tim!.tim_title})",style: TextStyle(color: Colors.black87,fontSize: 15.0))),
+            child: Text("${item.pegawai!.p_fullname!} (Tim ${item.tim!.tim_title})",style:TextStyle(color: Colors.black87,fontSize: 15.0,overflow: TextOverflow.ellipsis))
           ))
               .toList(),
           onChanged: this.widget.vote.is_complete? null : (value) {

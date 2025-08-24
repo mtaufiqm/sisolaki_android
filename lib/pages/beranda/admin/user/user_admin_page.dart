@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:sisolaki/blocs/beranda/admin/user/user_admin_blocs.dart';
 import 'package:sisolaki/models/auth/user.dart';
+import 'package:sisolaki/models/pegawai/pegawai.dart';
 
 class UserAdminPage extends StatefulWidget {
   @override
@@ -10,16 +13,38 @@ class UserAdminPage extends StatefulWidget {
 class UserAdminPageState extends State<UserAdminPage> {
   late UserAdminBlocs blocs;
   late Future<List<UserDetails>> allUser;
+  late User authUser;
+  late Pegawai pegawai;
 
   @override
   void initState() {
     super.initState();
     this.blocs = UserAdminBlocs();
     this.allUser = this.blocs.getAllUser();
+    this.authUser = Provider.of<User>(this.context,listen: false);
+    this.pegawai = Provider.of<Pegawai>(this.context,listen: false);
   }
 
   Future<void> onClickAddUser() async {
+    ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("There is no implementations",style: TextStyle(color: Colors.white)),backgroundColor: Colors.red,duration: Duration(seconds: 2)));
+  }
 
+  Future<void> onClickUserItem(UserDetails user) async {
+    var result = await this.context.push(
+        "/admin_page/user_detail",
+        extra: {
+          "user":this.authUser,
+          "pegawai":this.pegawai,
+          "selected_user":user
+        }
+    );
+    if(result == null || result == false){
+      return;
+    }
+  }
+
+  Future<void> onClickDeleteUser(UserDetails user) async {
+    ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("There is no implementations",style: TextStyle(color: Colors.white)),backgroundColor: Colors.red,duration: Duration(seconds: 2)));
   }
 
   @override
@@ -94,7 +119,7 @@ class UserAdminPageState extends State<UserAdminPage> {
                                           IconButton(
                                             constraints: BoxConstraints(maxHeight: 30.0,maxWidth: 30.0),
                                             onPressed: () async {
-
+                                              await this.onClickUserItem(item);
                                             },
                                             padding: EdgeInsets.all(5),
                                             icon: Icon(Icons.edit,color: Colors.white),
@@ -104,7 +129,7 @@ class UserAdminPageState extends State<UserAdminPage> {
                                           IconButton(
                                             constraints: BoxConstraints(maxHeight: 30.0,maxWidth: 30.0),
                                             onPressed: () async {
-
+                                              await this.onClickDeleteUser(item);
                                             },
                                             padding: EdgeInsets.all(5),
                                             icon: Icon(Icons.delete,color: Colors.white),
@@ -124,15 +149,7 @@ class UserAdminPageState extends State<UserAdminPage> {
               ]
             )
           )
-      ),
-      floatingActionButton: FloatingActionButton(
-          heroTag: "add_user",
-          onPressed: () async {
-            await this.onClickAddUser();
-          },
-          child: Icon(Icons.add,color: Colors.white),
-          backgroundColor: Colors.blue,
-      ),
+      )
     );
   }
 }

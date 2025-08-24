@@ -8,6 +8,7 @@ import 'package:sisolaki/models/eom/eom_candidate.dart';
 import 'package:sisolaki/models/eom/eom_data.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/edit_candidate_data.dart';
 
 class DetailSubMenu extends StatefulWidget {
   User authUser;
@@ -38,6 +39,8 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
     this.blocs = DetailsSubMenuBlocs();
     this.listCandidate = this.blocs.readAllCandidate(this.widget.penilaian.uuid!);
   }
+
+
 
   Future<void> onClickStartButton() async {
     try {
@@ -275,6 +278,36 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
         )
       ]
     );
+  }
+
+  Widget showEditCandidateButton(EomCandidateDetails candidate){
+    return IconButton(
+        onPressed: () async {
+          await this.onClickEditCandidateButton(candidate);
+        },
+        icon: Icon(Icons.edit,color: Colors.white),
+        style: IconButton.styleFrom(backgroundColor: Colors.blue),
+    );
+  }
+
+  Future<void> onClickEditCandidateButton(EomCandidateDetails candidate) async {
+    try {
+      var result = await showDialog<bool>(
+          context: context,
+          builder: (ctx){
+            return EditCandidateData(candidate.data!);
+          }
+      );
+      if(result == null || result == false){
+        return;
+      }
+      this.setState(() {
+        this.listCandidate = this.blocs.readAllCandidate(this.widget.penilaian.uuid!);
+        this.listResult = this.blocs.getResult(this.widget.penilaian.uuid!);
+      });
+    } catch(err) {
+
+    }
   }
 
   Future<void> onClickAddCandidate() async {
@@ -523,8 +556,10 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                                                       Padding(
                                                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
                                                           child: Row(
+                                                            spacing: 5.0,
                                                             mainAxisAlignment: MainAxisAlignment.end,
                                                             children: [
+                                                              this.showEditCandidateButton(item),
                                                               this.showDeleteCandidateButton(item)
                                                             ],
                                                           )

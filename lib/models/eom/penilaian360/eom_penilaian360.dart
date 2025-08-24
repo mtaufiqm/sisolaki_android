@@ -254,7 +254,45 @@ class Penilaian360WithQuestions {
 
   @override
   String toString() => 'Penilaian360WithQuestions(penilaian360: $penilaian360, questions_answer: $questions_answer)';
+}
+
+class EomPenilaian360Grouped {
+  Map<String,dynamic> object;
+  List<EomPenilaian360> penilaian360;
+  EomPenilaian360Grouped({
+    required this.object,
+    required this.penilaian360,
+  });
+
+  EomPenilaian360Grouped copyWith({
+    Map<String,dynamic>? object,
+    List<EomPenilaian360>? penilaian360,
+  }) {
+    return EomPenilaian360Grouped(
+      object: object ?? this.object,
+      penilaian360: penilaian360 ?? this.penilaian360,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return <String, dynamic>{
+      'object': object,
+      'penilaian360': penilaian360.map((x) => x.toJson()).toList(),
+    };
+  }
+
+  factory EomPenilaian360Grouped.fromJson(Map<String, dynamic> map) {
+    return EomPenilaian360Grouped(
+        object: Map<String,dynamic>.from((map['object'] as Map<String,dynamic>)),
+        penilaian360: List<EomPenilaian360>.from((map['penilaian360'] as List<dynamic>).map<EomPenilaian360>((x) => EomPenilaian360.fromJson(x as Map<String,dynamic>)))
+    );
+  }
+
+  @override
+  String toString() => 'EomPenilaian360Grouped(object: $object, penilaian360: $penilaian360)';
 
 
+  @override
+  int get hashCode => object.hashCode ^ penilaian360.hashCode;
 }
 

@@ -72,17 +72,13 @@ class BerandaState extends State<BerandaPage> {
           return SimpleDialog(
               backgroundColor: Colors.white,
               title: Container(
-                decoration: BoxDecoration(
-                    color: Colors.black54,
-                    borderRadius: BorderRadius.all(Radius.circular(20.0))
-                ),
                 child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
                         child: Padding(
                             padding: EdgeInsets.all(5.0),
-                            child: Text("Tentang Aplikasi",style: TextStyle(fontSize: 16.0,color: Colors.white))
+                            child: Text("Tentang Aplikasi",style: TextStyle(fontSize: 16.0,color: Colors.black87,fontWeight: FontWeight.bold))
                         ),
                       )
                     ]
@@ -96,6 +92,7 @@ class BerandaState extends State<BerandaPage> {
                     child: Padding(
                         padding: const EdgeInsets.all(15.0),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Column(
@@ -111,7 +108,7 @@ class BerandaState extends State<BerandaPage> {
                                     ),
                                     child: RichText(
                                         text: TextSpan(
-                                            text: "Apa Itu SISOLAKI?",
+                                            text: "Apa Itu SISOLA KI?",
                                             style: TextStyle(fontSize: 15,color: Colors.white)
                                         )
                                     )
@@ -121,10 +118,10 @@ class BerandaState extends State<BerandaPage> {
                                         text: TextSpan(
                                             children: [
                                               TextSpan(
-                                                text: "si-so-la-ki merupakan singkatan dari"
+                                                text: "SISOLA KI merupakan singkatan dari"
                                               ),
                                               TextSpan(
-                                                text: "\n\"Sistem Informasi Online Laporan Kinerja Pegawai\"",
+                                                text: "\n\"Sistem Informasi Best of Employee Laporan Kinerja Pegawai\"",
                                                 style: TextStyle(fontWeight: FontWeight.bold)
                                               )
                                             ],
@@ -189,22 +186,12 @@ class BerandaState extends State<BerandaPage> {
   @override
   Widget build(BuildContext ctx) {
     return Scaffold(
-      appBar: AppBar(
-        actions: [
-          IconButton(
-              onPressed: () {
-                this.onClickInfoButton();
-              },
-              icon: Icon(Icons.info_outline,color: Colors.blue,size: 27.0)
-          )
-        ],
-      ),
       body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: 20.0),
-                Card(
+                Container(
+                  margin: EdgeInsets.all(0.0),
                   child: Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -213,40 +200,62 @@ class BerandaState extends State<BerandaPage> {
                             Colors.green,
                             Colors.orange
                           ]
+                      ),
+                      borderRadius: BorderRadius.only(bottomLeft: Radius.circular(20.0),bottomRight: Radius.circular(20.0)
                       )
                     ),
-                    child: SizedBox(
-                        height: 150.0,
-                        width: double.maxFinite,
-                        child: Padding(
-                            padding: EdgeInsets.all(10.0),
-                            child: Center(
-                              child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    RichText(
-                                        text: TextSpan(
-                                            text: "Halo, ${this.pegawai.fullname}!",
-                                            style: TextStyle(color: Colors.white,fontSize: 16.0)
+                    child: Column(
+                      children: [
+                        Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconButton(
+                                  onPressed: () {
+                                    this.onClickInfoButton();
+                                  },
+                                  icon: Icon(Icons.info_outline,color: Colors.white,size: 30.0)
+                              )
+                            ]
+                        ),
+                        SizedBox(
+                            height: 150.0,
+                            width: double.maxFinite,
+                            child: Padding(
+                                padding: EdgeInsets.all(10.0),
+                                child: Center(
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Flexible(
+                                            child: RichText(
+                                                softWrap: true,
+                                                text: TextSpan(
+                                                    text: "Halo, ${this.pegawai.fullname}!",
+                                                    style: TextStyle(color: Colors.white,fontSize: 22.0,fontWeight: FontWeight.bold)
+                                                )
+                                            )),
+                                        SizedBox(height: 15.0),
+                                        RichText(
+                                            text: TextSpan(
+                                                text: "Selamat Datang di \"SISOLA KI\"",
+                                                style: TextStyle(color: Colors.white,fontSize: 18.0)
+                                            )
+                                        ),
+                                        Flexible(
+                                          child: RichText(
+                                              textAlign: TextAlign.center,
+                                              text: TextSpan(
+                                                  text: "(Sistem Informasi Best of Employee Laporan Kinerja Pegawai)",
+                                                  style: TextStyle(color: Colors.white,fontSize: 13.0)
+                                              )
+                                          ),
                                         )
-                                    ),
-                                    SizedBox(height: 15.0),
-                                    RichText(
-                                        text: TextSpan(
-                                            text: "Selamat Datang di \"SISOLA KI\"",
-                                            style: TextStyle(color: Colors.white,fontSize: 18.0)
-                                        )
-                                    ),
-                                    RichText(
-                                        text: TextSpan(
-                                            text: "(Sistem Informasi Online Laporan Kinerja Pegawai)",
-                                            style: TextStyle(color: Colors.white,fontSize: 13.0)
-                                        )
-                                    )
-                                  ]
-                              ),
+                                      ]
+                                  ),
+                                )
                             )
-                        )
+                        ),
+                      ],
                     )
                   )
                 ),
@@ -260,9 +269,11 @@ class BerandaState extends State<BerandaPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             RichText(
+                                softWrap: true,
+                                overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
                                     text: "Employee Of The Month",
-                                    style: TextStyle(color: Colors.black87,fontSize: 17.0,fontWeight: FontWeight.bold)
+                                    style: TextStyle(color: Colors.blue[500],fontSize: 20.0,fontWeight: FontWeight.bold)
                                 )
                             )
                           ],
@@ -324,43 +335,53 @@ class BerandaState extends State<BerandaPage> {
                                         ),
                                         shadowColor: Colors.blue,
                                         clipBehavior: Clip.antiAlias,
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            // Title + Subtitle
-                                            Padding(
-                                              padding: const EdgeInsets.all(16.0),
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    "Employee of The Month - ${monthName} ${year}",
-                                                    style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18.0)
-                                                  ),
-                                                  const SizedBox(height: 4),
-                                                  Text(
-                                                    "Periode $dayOfMonthStart $monthStart - $dayOfMonthEnd $monthEnd",
-                                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                                      color: Colors.grey[700],
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                                colors: [
+                                                  Colors.blue[600]!,
+                                                  Colors.blue[900]!
+                                                ]
+                                            )
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              // Title + Subtitle
+                                              Padding(
+                                                padding: const EdgeInsets.all(16.0),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "Employee of The Month - ${monthName} ${year}",
+                                                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18.0,color: Colors.white)
                                                     ),
-                                                  ),
+                                                    const SizedBox(height: 4),
+                                                    Text(
+                                                      "Periode $dayOfMonthStart $monthStart - $dayOfMonthEnd $monthEnd",
+                                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+
+                                              // Actions
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.end,
+                                                children: [
+                                                  TextButton(
+                                                    onPressed: () async {
+                                                      await this.onClickItem(item);
+                                                    },
+                                                    child: const Text('BUKA',style: TextStyle(color: Colors.white),),
+                                                  )
                                                 ],
                                               ),
-                                            ),
-
-                                            // Actions
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.end,
-                                              children: [
-                                                TextButton(
-                                                  onPressed: () async {
-                                                    await this.onClickItem(item);
-                                                  },
-                                                  child: const Text('BUKA',style: TextStyle(color: Colors.black87),),
-                                                )
-                                              ],
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
                                       )
                                     );

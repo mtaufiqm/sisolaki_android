@@ -186,6 +186,7 @@ class AddCandidateState extends State<AddCandidate> {
                                     )
                                   ]
                               ),
+                              SizedBox(height: 5.0),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
@@ -260,6 +261,7 @@ class AddCandidateState extends State<AddCandidate> {
                                     )
                                   ]
                               ),
+                              SizedBox(height: 5.0),
                               Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
@@ -323,6 +325,7 @@ class AddCandidateState extends State<AddCandidate> {
                                   ),
                                 ]
                               ),
+                              SizedBox(height: 15.0),
                               Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [

@@ -4,6 +4,8 @@ import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/detail_sub_menu.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/penilaian360_sub_menu.dart';
+import 'package:sisolaki/pages/beranda/admin/eom/vote_sub_menu.dart';
 
 class EomItemPage extends StatefulWidget {
   User authUser;
@@ -63,16 +65,8 @@ class EomItemState extends State<EomItemPage> with SingleTickerProviderStateMixi
                       controller: this.tabController,
                       children: [
                         DetailSubMenu(this.widget.authUser,this.widget.pegawai,this.widget.penilaian),
-                        Container(
-                          child: Center(
-                              child: const Text("Vote Sub Page")
-                          ),
-                        ),
-                        Container(
-                          child: Center(
-                              child: const Text("Penilaian 360 Sub Page")
-                          ),
-                        ),
+                        VoteSubMenu(this.widget.authUser, this.widget.pegawai, this.widget.penilaian),
+                        Penilaian360SubMenu(authUser: this.widget.authUser, pegawai: this.widget.pegawai, penilaian: this.widget.penilaian),
                       ]
                   )
               )

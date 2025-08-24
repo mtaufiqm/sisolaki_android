@@ -156,9 +156,15 @@ class PegawaiDetailState extends State<PegawaiDetailPage> {
 
   Future<void> onClickDeleteTim() async {
     try {
-
+      await this.blocs.deleteTimSpesificPegawai(this.widget.pegawai.uuid!);
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content:  Text("Sukses menghapus Tim",style: TextStyle(color: Colors.white)),duration: const Duration(seconds: 2),backgroundColor: Colors.green));
+      this.setState(() {
+        this.listTim = this.blocs.getTimByPegawaiUuid(this.widget.pegawai.uuid!);
+      });
+      return;
     } catch(err){
-
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content:  Text("Gagal menghapus Tim ${err}",style: TextStyle(color: Colors.white)),duration: const Duration(seconds: 2),backgroundColor: Colors.red));
+      return;
     }
   }
 
@@ -214,7 +220,7 @@ class PegawaiDetailState extends State<PegawaiDetailPage> {
                               child: RichText(
                                   text: TextSpan(
                                       text: "Informasi Pegawai",
-                                      style: TextStyle(color: Colors.black,fontSize: 20.0)
+                                      style: TextStyle(color: Colors.black,fontSize: 18.0)
                                   )
                               ),
                             )
@@ -349,8 +355,7 @@ class PegawaiDetailState extends State<PegawaiDetailPage> {
                                   ]
                               )
                             ]
-                        ),
-
+                        )
                       ]
                     ),
                   ),
@@ -374,7 +379,7 @@ class PegawaiDetailState extends State<PegawaiDetailPage> {
                                 child: RichText(
                                     text: TextSpan(
                                         text: "Daftar Tim",
-                                        style: TextStyle(color: Colors.black,fontSize: 20.0)
+                                        style: TextStyle(color: Colors.black,fontSize: 18.0)
                                     )
                                 ),
                               )
@@ -430,7 +435,7 @@ class PegawaiDetailState extends State<PegawaiDetailPage> {
                                                 children: [
                                                   Flexible(child: Text(
                                                       "Tim ${item.tim!.title!}",
-                                                      style: TextStyle(fontSize: 18.0,color: Colors.black87)
+                                                      style: TextStyle(fontSize: 15.0,color: Colors.black87)
                                                   ))
                                                 ],
                                               ),

@@ -124,6 +124,7 @@ class QuestionsAnswerState extends State<QuestionsAnswerPage> {
                       ]
                   ),
                 ),
+
                 Expanded(
                     child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -135,6 +136,140 @@ class QuestionsAnswerState extends State<QuestionsAnswerPage> {
                               child: SingleChildScrollView(
                                   child: Column(
                                     children: [
+                                      Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Flexible(
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(8.0),
+                                                child: RichText(
+                                                    text: TextSpan(
+                                                        children: [
+                                                          TextSpan(
+                                                              text: "Penjelasan : ",
+                                                              style: TextStyle(color: Colors.black87,fontWeight: FontWeight.bold)
+                                                          ),
+                                                          TextSpan(
+                                                              text: "Penilaian terhadap sejauh mana pegawai mampu menginternalisasi dan menerapkan nilai-nilai Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif dalam setiap aspek pelaksanaan tugas, interaksi dengan rekan kerja, atasan, bawahan, serta masyarakat."
+                                                          )
+                                                        ],
+                                                        style: TextStyle(color: Colors.black54,fontSize: 13.0)
+                                                    )
+                                                ),
+                                              )
+                                          ),
+                                          Divider(color: Colors.black87,thickness: 2.0),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              RichText(
+                                                  text: TextSpan(
+                                                    text: "Deskripsi Pilihan",
+                                                    style: TextStyle(color: Colors.black87,fontWeight: FontWeight.bold)
+                                                  )
+                                              )
+                                            ]
+                                          ),
+                                          SizedBox(height: 5.0),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 1,
+                                                  rating: 1,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Sangat Tidak Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 2,
+                                                  rating: 2,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Tidak Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 3,
+                                                  rating: 3,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Agak Tidak Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 4,
+                                                  rating: 4,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Agak Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 5,
+                                                  rating: 5,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                StarRating(
+                                                  starCount: 6,
+                                                  rating: 6,
+                                                  onRatingChanged: null,
+                                                ),
+                                                RichText(
+                                                    text: TextSpan(
+                                                        text: " : Sangat Setuju",
+                                                        style: TextStyle(color: Colors.black87,fontSize: 13.0)
+                                                    )
+                                                )
+                                              ]
+                                          )
+                                        ]
+                                      ),
+                                      Divider(color: Colors.black87,thickness: 2.0),
                                       FutureBuilder(
                                           future: this.questions_answer,
                                           builder: (ctx2, snapshot){

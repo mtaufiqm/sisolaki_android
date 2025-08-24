@@ -18,4 +18,8 @@ class PegawaiDetailBlocs {
   Future<void> insertTimSpesificPegawai(TimPegawaiDTO newTim) async {
     return this.timRepo.insertTimToSpesificPegawai(newTim.pegawai, newTim);
   }
+
+  Future<void> deleteTimSpesificPegawai(String pegawai) async {
+    return this.timRepo.deleteTimToSpesificPegawai(pegawai);
+  }
 }

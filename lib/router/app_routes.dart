@@ -12,11 +12,14 @@ import 'package:sisolaki/pages/beranda/admin/admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/add_candidate.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/add_penilaian.dart';
 import 'package:sisolaki/pages/beranda/admin/pegawai/pegawai_detail_page.dart';
+import 'package:sisolaki/pages/beranda/admin/tim/add_tim.dart';
 import 'package:sisolaki/pages/beranda/admin/user/add_user.dart';
+import 'package:sisolaki/pages/beranda/admin/user/user_detail_page.dart';
 import 'package:sisolaki/pages/beranda/eom_page.dart';
 import 'package:sisolaki/pages/beranda/eom_vote_page.dart';
 import 'package:sisolaki/pages/beranda/penilaian360/eom_penilaian360_page.dart';
 import 'package:sisolaki/pages/beranda/penilaian360/questions_answer_page.dart';
+import 'package:sisolaki/pages/beranda/profile/change_password_page.dart';
 import 'package:sisolaki/pages/home_page.dart';
 import 'package:sisolaki/pages/login_page.dart';
 
@@ -144,6 +147,38 @@ var appRoute = GoRouter(
                 Pegawai pegawai = extraData["pegawai"] as Pegawai;
                 Pegawai selected_pegawai = extraData["selected_pegawai"] as Pegawai;
                 return PegawaiDetailPage(authUser: authUser, pegawai: pegawai, selectedPegawai: selected_pegawai);
+              },
+            ),
+            GoRoute(
+              path: "user_detail",
+              name: "user_detail",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                UserDetails selected_user = extraData["selected_user"] as UserDetails;
+                return UserDetailPage(authUser, pegawai, selected_user);
+              },
+            ),
+            GoRoute(
+              path: "add_tim",
+              name: "add_tim",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                return AddTim(authUser, pegawai);
+              },
+            ),
+
+            GoRoute(
+              path: "change_password",
+              name: "change_password",
+              builder: (ctx,state) {
+                Map<String,dynamic> extraData = state.extra as Map<String,dynamic>;
+                User authUser = extraData["user"] as User;
+                Pegawai pegawai = extraData["pegawai"] as Pegawai;
+                return ChangePasswordPage(authUser, pegawai);
               },
             )
           ]

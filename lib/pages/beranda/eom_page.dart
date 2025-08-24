@@ -97,6 +97,7 @@ class EomPageState extends State<EomPage> {
               children: [
                 SizedBox(height: 20.0),
                 Card(
+                    margin: EdgeInsets.all(0.0),
                     child: Container(
                         decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -111,16 +112,18 @@ class EomPageState extends State<EomPage> {
                             height: 100.0,
                             width: double.maxFinite,
                             child: Padding(
-                                padding: EdgeInsets.all(10.0),
+                                padding: EdgeInsets.all(14.0),
                                 child: Center(
                                   child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        RichText(
-                                            text: TextSpan(
-                                                text: "Employee of The Month Bulan ${monthName} Tahun ${year}",
-                                                style: TextStyle(color: Colors.white,fontSize: 18.0)
-                                            )
+                                        Flexible(
+                                          child: RichText(
+                                              text: TextSpan(
+                                                  text: "Employee of The Month Bulan ${monthName} Tahun ${year}",
+                                                  style: TextStyle(color: Colors.white,fontSize: 18.0)
+                                              )
+                                          ),
                                         )
                                       ]
                                   ),

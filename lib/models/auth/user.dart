@@ -63,7 +63,7 @@ class UserDetails {
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'username': username,
-      'pwd': null,
+      'pwd': pwd,
       'is_active': is_active,
       'roles': roles,
     };

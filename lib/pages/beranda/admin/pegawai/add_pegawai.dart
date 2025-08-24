@@ -144,7 +144,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     prefixIcon: Icon(Icons.text_format)
                                   ),
                                 ),
-                                SizedBox(height: 8.0)
+                                SizedBox(height: 4.0)
                               ]
                             ),
                             Column(
@@ -192,7 +192,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             ),
                             Column(
@@ -237,7 +237,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             ),
                             Column(
@@ -286,7 +286,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             ),
                             Column(
@@ -335,7 +335,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             ),
                             Column(
@@ -384,7 +384,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             ),
                             Column(
@@ -436,7 +436,7 @@ class AddPegawaiState extends State<AddPegawai> {
                                     ),
                                     style: TextStyle(fontSize: 14.0),
                                   ),
-                                  SizedBox(height: 8.0)
+                                  SizedBox(height: 4.0)
                                 ]
                             )
                           ]

@@ -6,6 +6,8 @@ import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/beranda/admin/eom/eom_admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/left_drawer.dart';
 import 'package:sisolaki/pages/beranda/admin/pegawai/pegawai_admin_page.dart';
+import 'package:sisolaki/pages/beranda/admin/report/report_admin_page.dart';
+import 'package:sisolaki/pages/beranda/admin/tim/tim_admin_page.dart';
 import 'package:sisolaki/pages/beranda/admin/user/user_admin_page.dart';
 
 class AdminPage extends StatefulWidget {
@@ -80,10 +82,9 @@ class AdminState extends State<AdminPage> {
                 children: [
                   EomAdminPage(),
                   PegawaiAdminPage(),
-                  Scaffold(
-                    body: SafeArea(child: Center(child: Text("Tim Page"))),
-                  ),
-                  UserAdminPage()
+                  TimAdminPage(),
+                  UserAdminPage(),
+                  ReportAdminPage()
                 ]
             )
           )

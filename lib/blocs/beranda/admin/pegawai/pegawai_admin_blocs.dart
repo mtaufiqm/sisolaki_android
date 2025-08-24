@@ -21,7 +21,7 @@ class PegawaiAdminBlocs {
       return allPegawai;
     }
     return allPegawai.where((el){
-      if(el.username.toLowerCase().contains(cleanedInput)){
+      if(el.fullname!.toLowerCase().contains(cleanedInput) || el.fullname_with_title!.toLowerCase().contains(cleanedInput)){
         return true;
       }
       return false;
