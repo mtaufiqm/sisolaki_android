@@ -1,12 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/material.dart';
-import 'package:http/http.dart';
-import 'package:sisolaki/helper/crypto_helper.dart';
-import 'package:sisolaki/helper/init_request.dart';
 import 'package:sisolaki/helper/local_storage.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';

@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:sisolaki/blocs/beranda/eom_blocs.dart';
 import 'package:sisolaki/helper/datetime_helper.dart';
 import 'package:sisolaki/models/auth/user.dart';
+import 'package:sisolaki/models/eom/eom_candidate.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/eom/eom_vote.dart';
 import 'package:sisolaki/models/eom/penilaian360/eom_penilaian360.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
+import 'package:sisolaki/pages/beranda/eom_guide_page.dart';
 
 class EomPage extends StatefulWidget {
   User authUser;
@@ -23,6 +26,7 @@ class EomPage extends StatefulWidget {
 
 class EomPageState extends State<EomPage> {
   late EomBlocs eomBlocs;
+  late Future<List<EomCandidateDetails>> allCandidate;
   late Future<EomVoteDetails> eomVote;
   late Future<List<EomPenilaian360Details>> eomPenilaian360;
 
@@ -30,6 +34,7 @@ class EomPageState extends State<EomPage> {
   void initState(){
     super.initState();
     this.eomBlocs = EomBlocs();
+    this.allCandidate = this.eomBlocs.getAllCandidateDetailsByPenilaian(this.widget.penilaian.uuid!);
     this.eomVote = this.eomBlocs.getVoteDetailsByPenilaianAndVoterUsername(this.widget.penilaian.uuid!, this.widget.authUser.username);
     this.eomPenilaian360 = this.eomBlocs.getPenilaian360ByPenilaianAndVoterUsername(this.widget.penilaian.uuid!, this.widget.authUser.username);
   }
@@ -65,6 +70,67 @@ class EomPageState extends State<EomPage> {
     this.setState(() {
       this.eomPenilaian360 = this.eomBlocs.getPenilaian360ByPenilaianAndVoterUsername(this.widget.penilaian.uuid!, this.widget.authUser.username);
     });
+  }
+
+  Future<void> onClickGuideButton() async {
+    var result = await showDialog(
+        context: this.context,
+        builder: (ctx) {
+          return EomGuidePage();
+        }
+    );
+  }
+
+  Widget showIsCandidate(bool isCandidate) {
+    if(isCandidate == false){
+      return SizedBox();
+    }
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+            colors: [
+              Colors.red[500]??Colors.red,
+              Colors.red[900]??Colors.red
+            ],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight
+        )
+      ),
+      margin: EdgeInsets.only(top: 10.0,bottom: 10.0),
+      padding: EdgeInsets.all(8.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                  child: RichText(
+                      text: TextSpan(
+                        text: "Anda merupakan Kandidat Employee of the Month Bulan ini",
+                        style: TextStyle(fontWeight: FontWeight.bold)
+                      )
+                  )
+              )
+            ]
+          ),
+          SizedBox(height: 5.0),
+          Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                    child: RichText(
+                        text: TextSpan(
+                            text: "Kandidat EoM tidak dapat melakukan penilaian",
+                            style: TextStyle(fontSize: 13.0)
+                        )
+                    )
+                )
+              ]
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -121,7 +187,7 @@ class EomPageState extends State<EomPage> {
                                           child: RichText(
                                               text: TextSpan(
                                                   text: "Employee of The Month Bulan ${monthName} Tahun ${year}",
-                                                  style: TextStyle(color: Colors.white,fontSize: 18.0)
+                                                  style: TextStyle(color: Colors.white,fontSize: 18.0,fontFamily: "Avocado")
                                               )
                                           ),
                                         )
@@ -131,6 +197,157 @@ class EomPageState extends State<EomPage> {
                             )
                         )
                     )
+                ),
+                FutureBuilder<List<EomCandidateDetails>>(
+                    future: this.allCandidate,
+                    builder: (ctx,snapshot) {
+                      if(snapshot.hasError || snapshot.data == null){
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                                height: 17.0,
+                                width: 17.0,
+                                child: CircularProgressIndicator(
+                                    color: Colors.blue,
+                                    strokeWidth: 2.0
+                                )
+                            )
+                          ],
+                        );
+                      }
+                      if(snapshot.data!.isEmpty){
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Flexible(
+                                child: RichText(
+                                    text: TextSpan(
+                                      text: "Tidak ada data",
+                                      style: TextStyle(color: Colors.blue,fontSize: 13.0)
+                                    )
+                                )
+                            )
+                          ]
+                        );
+                      }
+                      List<EomCandidateDetails> listAllCandidate = snapshot.data!;
+                      bool isCandidate = false;
+                      listAllCandidate.forEach((el) {
+                        if(el.pegawai!.p_uuid == this.widget.pegawai.uuid) {
+                          isCandidate = true;
+                        }
+                      });
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 120.0,
+                            padding: EdgeInsets.only(top: 10.0,bottom: 10.0),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SizedBox(width: 10.0),
+                                  ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      physics: NeverScrollableScrollPhysics(),
+                                      shrinkWrap: true,
+                                      itemCount: listAllCandidate.length,
+                                      itemBuilder: (ctx2, index) {
+                                        var item = listAllCandidate.elementAt(index);
+                                        return Container(
+                                          constraints: BoxConstraints(
+                                              maxWidth: MediaQuery.of(this.context).size.width*0.6
+                                          ),
+                                          padding: EdgeInsets.all(8.0),
+                                          margin: EdgeInsets.all(5.0),
+                                          decoration: BoxDecoration(
+                                              boxShadow: [
+                                                BoxShadow(color: Colors.blue,blurRadius: 2.0)
+                                              ],
+                                              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                                              gradient: LinearGradient(
+                                                  colors: [
+                                                    Colors.white,
+                                                    Colors.white,
+                                                    Colors.white
+                                                  ]
+                                              )
+                                          ),
+                                          child: Center(
+                                            child: Column(
+                                                spacing: 5.0,
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    children: [
+                                                      Flexible(
+                                                          child: Container(
+                                                            padding: EdgeInsets.all(5.0),
+                                                            decoration: BoxDecoration(
+                                                              gradient: LinearGradient(colors: [
+                                                                Colors.blue[500]??Colors.blue,
+                                                                Colors.blue[900]??Colors.blue
+                                                              ]),
+                                                              borderRadius: BorderRadius.all(Radius.circular(10.0))
+                                                            ),
+                                                            child: RichText(
+                                                                text: TextSpan(
+                                                                  text: "Kandidat ${index+1}",
+                                                                  style: TextStyle(color: Colors.white,fontSize: 10)
+                                                                )
+                                                            ),
+                                                          )
+                                                      )
+                                                    ]
+                                                  ),
+                                                  Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      mainAxisAlignment: MainAxisAlignment.start,
+                                                      children: [
+                                                        Flexible(
+                                                            child: RichText(
+                                                                textAlign: TextAlign.center,
+                                                                text: TextSpan(
+                                                                  text: "${item.pegawai!.p_fullname_with_title}",
+                                                                  style: TextStyle(color: Colors.blue,fontSize: 14.0,fontWeight: FontWeight.bold),
+                                                                )
+                                                            )
+                                                        )
+                                                      ]
+                                                  ),
+                                                  Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      mainAxisAlignment: MainAxisAlignment.start,
+                                                      children: [
+                                                        Flexible(
+                                                            child: RichText(
+                                                                text: TextSpan(
+                                                                  text: "Tim ${item.tim!.tim_title}",
+                                                                  style: TextStyle(color: Colors.black54,fontSize: 12.0),
+                                                                )
+                                                            )
+                                                        )
+                                                      ]
+                                                  )
+                                                ]
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                  ),
+                                  SizedBox(width: 10.0)
+                                ],
+                              ),
+                            ),
+                          ),
+                          this.showIsCandidate(isCandidate)
+                        ],
+                      );
+                    }
                 ),
                 SizedBox(height: 10.0),
                 Padding(
@@ -342,7 +559,15 @@ class EomPageState extends State<EomPage> {
               ]
             )
           )
-      )
+      ),
+      floatingActionButton: FloatingActionButton(
+          heroTag: "vote_guide",
+          onPressed: () async {
+            await this.onClickGuideButton();
+          },
+          child: Icon(Icons.menu_book_rounded,color: Colors.white),
+          backgroundColor: Colors.green,
+      ),
     );
   }
 }

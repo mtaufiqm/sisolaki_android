@@ -47,7 +47,24 @@ class TimAdminState extends State<TimAdminPage>{
   }
 
   Future<void> onClickTimItem(Tim tim) async {
-    ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("There is no implementations",style: TextStyle(color: Colors.white)),backgroundColor: Colors.red,duration: Duration(seconds: 2)));
+    try {
+      var result = await this.context.push<bool>(
+        "/admin_page/tim_detail",
+        extra: {
+          "user":this.authUser,
+          "pegawai":this.pegawai,
+          "tim":tim
+        }
+      );
+      if(result == null || result == false){
+        return;
+      }
+      this.setState(() {
+        this.allTim = this.blocs.readAll();
+      });
+    } catch(err){
+
+    }
   }
 
   @override
@@ -59,7 +76,7 @@ class TimAdminState extends State<TimAdminPage>{
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(
-                      height: 25.0,
+                      height: 15.0,
                     ),
                     Padding(
                         padding: EdgeInsets.all(15.0),

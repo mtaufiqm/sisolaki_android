@@ -24,7 +24,6 @@ class DetailSubMenu extends StatefulWidget {
   }
 }
 
-
 class DetailsSubMenuState extends State<DetailSubMenu> {
   ScrollController scrollController = ScrollController();
   late DetailsSubMenuBlocs blocs;
@@ -128,6 +127,19 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
     }
   }
 
+  Future<void> onClickEditStartDate() async {
+    try {
+
+    } catch(err) {
+    }
+  }
+
+  Future<void> onClickEditEndDate() async {
+    try {
+
+    } catch(err) {
+    }
+  }
   Widget showAddCandidateButton() {
     if(this.widget.penilaian.status > 0){
       return SizedBox();
@@ -281,12 +293,18 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
   }
 
   Widget showEditCandidateButton(EomCandidateDetails candidate){
-    return IconButton(
-        onPressed: () async {
-          await this.onClickEditCandidateButton(candidate);
-        },
-        icon: Icon(Icons.edit,color: Colors.white),
-        style: IconButton.styleFrom(backgroundColor: Colors.blue),
+    return GestureDetector(
+      onTap: () async {
+        await this.onClickEditCandidateButton(candidate);
+      },
+      child: Container(
+          padding: EdgeInsets.all(5.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            color: Colors.blue,
+          ),
+          child: Icon(Icons.edit,color: Colors.white,size: 20.0)
+      )
     );
   }
 
@@ -385,33 +403,71 @@ class DetailsSubMenuState extends State<DetailSubMenu> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(),
-                                Container(
-                                    padding: EdgeInsets.all(5.0),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.all(Radius.circular(5.0)),
-                                      color: Colors.green,
-                                    ),
-                                    child: RichText(
-                                        text: TextSpan(
-                                            text: "Tanggal Mulai : ",
-                                            style: TextStyle(fontSize: 13,color: Colors.white)
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                        padding: EdgeInsets.all(5.0),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                          color: Colors.green,
+                                        ),
+                                        child: RichText(
+                                            text: TextSpan(
+                                                text: "Tanggal Mulai : ",
+                                                style: TextStyle(fontSize: 13,color: Colors.white)
+                                            )
                                         )
+                                    ),
+                                    SizedBox(width: 5.0),
+                                    GestureDetector(
+                                      onTap: () async {
+                                        await this.onClickEditStartDate();
+                                      },
+                                      child: Container(
+                                          padding: EdgeInsets.all(5.0),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                            color: Colors.blue,
+                                          ),
+                                          child: Icon(Icons.edit,color: Colors.white,size: 12.0)
+                                      ),
                                     )
+                                  ],
                                 ),
                                 RichText(text: TextSpan(text: "$dayOfMonthStart $monthStart",style: TextStyle(color: Colors.black87,fontSize: 14.0))),
                                 SizedBox(height: 10.0),
-                                Container(
-                                    padding: EdgeInsets.all(5.0),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.all(Radius.circular(5.0)),
-                                      color: Colors.green,
-                                    ),
-                                    child: RichText(
-                                        text: TextSpan(
-                                            text: "Tanggal Berakhir : ",
-                                            style: TextStyle(fontSize: 13,color: Colors.white)
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                        padding: EdgeInsets.all(5.0),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                          color: Colors.green,
+                                        ),
+                                        child: RichText(
+                                            text: TextSpan(
+                                                text: "Tanggal Berakhir : ",
+                                                style: TextStyle(fontSize: 13,color: Colors.white)
+                                            )
                                         )
+                                    ),
+                                    SizedBox(width: 5.0),
+                                    GestureDetector(
+                                      onTap: () async {
+                                        await this.onClickEditEndDate();
+                                      },
+                                      child: Container(
+                                          padding: EdgeInsets.all(5.0),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                                            color: Colors.blue,
+                                          ),
+                                          child: Icon(Icons.edit,color: Colors.white,size: 12.0)
+                                      ),
                                     )
+                                  ],
                                 ),
                                 RichText(text: TextSpan(text: "$dayOfMonthEnd $monthEnd",style: TextStyle(color: Colors.black87,fontSize: 14.0)))
                               ]

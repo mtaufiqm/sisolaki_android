@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:intl/intl.dart';
+import 'package:sisolaki/helper/datetime_helper.dart';
 import 'package:sisolaki/helper/init_request.dart';
 import 'package:sisolaki/models/eom/penilaian360/eom_penilaian360.dart';
 
@@ -7,6 +9,7 @@ class EomPenilaian360Repo {
 
   final String readDetailsByPenilaianAndVoterUrl = "/api/eom_penilaian/item/#1/penilaian360/voter/username/#2";
   final String readByPenilaianGroupedByVoterUrl = "/api/eom_penilaian/item/#1/penilaian360";
+  final String downloadAllReportExcelByPenilaianUrl = "/api/eom_penilaian/item/#1/penilaian360/all/export/excel";
 
   Future<List<EomPenilaian360Details>> readDetailsByPenilaianAndVoterUsername(String penilaian_uuid, String username) async {
     var response = await InitRequest.get(this.readDetailsByPenilaianAndVoterUrl.replaceFirst("#1", penilaian_uuid).replaceFirst("#2", username));
@@ -39,5 +42,17 @@ class EomPenilaian360Repo {
       lisObject.add(object);
     }
     return lisObject;
+  }
+
+  Future<Map<String,dynamic>> downloadAllReportExcelByPenilaian(String penilaian) async {
+    var response = await InitRequest.get(this.downloadAllReportExcelByPenilaianUrl.replaceFirst("#1", penilaian));
+    InitRequest.handleError(response);
+    var bytesResponse = response.bodyBytes;
+    var currenttime = DateTimeHelper.getDateTimeMakkassarTime();
+    String current_yyyymmdd = DateFormat("yyyyMMdd").format(currenttime);
+    return {
+      "bytes":bytesResponse,
+      "filename":"Penilaian360Sisolaki_${current_yyyymmdd}.xlsx"
+    };
   }
 }

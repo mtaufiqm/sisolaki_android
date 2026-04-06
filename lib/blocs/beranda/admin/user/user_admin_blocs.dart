@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sisolaki/models/auth/role.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/repositories/postgres/user_repo.dart';
 

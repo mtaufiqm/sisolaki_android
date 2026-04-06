@@ -3,6 +3,7 @@ import 'package:sisolaki/blocs/home_blocs.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';
 import 'package:sisolaki/pages/beranda/beranda_page.dart';
+import 'package:sisolaki/pages/cc/penilaiancc_page.dart';
 import 'package:sisolaki/pages/profile_page.dart';
 import 'package:provider/provider.dart';
 
@@ -53,6 +54,7 @@ class HomeState extends State<HomePage> {
             index: this.homeBlocs.menuIndex,
             children: [
               BerandaPage(),
+              PenilaianCcPage(),
               ProfilePage(),
             ]
         )
@@ -69,6 +71,7 @@ class HomeState extends State<HomePage> {
           },
           items: [
             BottomNavigationBarItem(icon: Icon(Icons.home),label: "Beranda"),
+            BottomNavigationBarItem(icon: Icon(Icons.fact_check),label: "Penilaian CC"),
             BottomNavigationBarItem(icon: Icon(Icons.settings),label: "Profile")
           ]
       )

@@ -41,6 +41,7 @@ class AddCandidateState extends State<AddCandidate> {
       ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Anda Belum Memilih Tim",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
       return;
     }
+
     if(selectedPegawai == null){
       ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: Text("Anda Belum Memilih Pegawai",style: TextStyle(color: Colors.white)),duration: Duration(seconds: 2),backgroundColor: Colors.red));
       return;

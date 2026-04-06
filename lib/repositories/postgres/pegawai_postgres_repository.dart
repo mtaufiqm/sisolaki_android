@@ -9,6 +9,7 @@ import 'package:sisolaki/repositories/myrepository.dart';
 class PegawaiPostgresRepo extends MyRepository<Pegawai>{
   final String urlReadByUsername = "/api/pegawai/username/";
   final String urlReadAll = "/api/pegawai";
+  final String urlReadAllByStatus = "/api/pegawai/all/status/#1";
   final String urlInsert = "/api/pegawai";
   final String urlReadByUuid = "/api/pegawai/";
   final String urlUpdate = "/api/pegawai/";
@@ -16,6 +17,7 @@ class PegawaiPostgresRepo extends MyRepository<Pegawai>{
   final String urlCreateWithUserAndRole = "/api/pegawai";
   final String urlUpdateStatusPegawaiByUuid = "/api/pegawai/item/#1/status";
   final String urlGetPegawaiTimByPegawaiUuid = "/api/pegawai/item/#1/tim";
+
   @override
   Future<List<Pegawai>> readAll() async {
     var response = await InitRequest.get(this.urlReadAll);
@@ -38,6 +40,29 @@ class PegawaiPostgresRepo extends MyRepository<Pegawai>{
     }
     return listObjects;
   }
+
+  Future<List<Pegawai>> readAllByStatus(int status) async {
+    var response = await InitRequest.get(this.urlReadAllByStatus.replaceFirst("#1", status.toString()));
+    InitRequest.handleError(response);
+    var encodedBody = jsonDecode(response.body);
+    if(!(encodedBody is List)){
+      throw Exception("Invalid Response Body");
+    }
+
+    List<Pegawai> listObjects = [];
+    for(var item in encodedBody){
+      try{
+        print("item : ${item}");
+        Pegawai pegawai = Pegawai.fromJson(item as Map<String,dynamic>);
+        listObjects.add(pegawai);
+      } catch(e){
+        print(e);
+        continue;
+      }
+    }
+    return listObjects;
+  }
+
 
   //read_by_uui
   @override

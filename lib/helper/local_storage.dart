@@ -34,7 +34,12 @@ class LocalStorage{
   }
 
   static Future<void> logout() async {
-    await LocalStorage.getStorage().delete(key: "jwt");
-    await LocalStorage.getStorage().delete(key: "details");
+    try {
+      await LocalStorage.getStorage().delete(key: "jwt");
+      await LocalStorage.getStorage().delete(key: "details");
+      await LocalStorage.getStorage().deleteAll();
+    } catch(err){
+    }
+
   }
 }

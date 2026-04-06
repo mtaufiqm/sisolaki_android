@@ -57,7 +57,7 @@ class QuestionsAnswerState extends State<QuestionsAnswerPage> {
       });
       this.context.pop<bool>(true);
     } catch(err){
-      print("Error ${err}");
+      ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(content: RichText(text:TextSpan(text:"Gagal melakukan submit penilaian ${err}",style: TextStyle(color: Colors.white,fontSize: 15.0))),backgroundColor: Colors.red,duration: Duration(seconds: 2)));
       this.setState(() {
         this.isSubmit = false;
       });

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:sisolaki/models/auth/user.dart';
 import 'package:sisolaki/models/auth/role.dart';

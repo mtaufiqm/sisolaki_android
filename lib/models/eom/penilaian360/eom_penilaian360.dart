@@ -1,6 +1,4 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
-
 import 'package:sisolaki/models/eom/eom_candidate.dart';
 import 'package:sisolaki/models/eom/penilaian360/penilaian360_questions.dart';
 import 'package:sisolaki/models/pegawai/pegawai.dart';

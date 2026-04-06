@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as ht;
 import 'package:sisolaki/helper/local_storage.dart';
+import 'package:sisolaki/helper/static_env.dart';
 
 class InitRequest{
-  static String baseUrl = "https://sisolaki.bpsluwu.id";
+  static String baseUrl = StaticEnv.baseUrl1;
   static ht.Client httpClient = ht.Client();
   static Future<ht.Response> get(String path) async {
     String bearerHeader = (await LocalStorage.getStorage().read(key:"jwt"))??"";
@@ -14,7 +15,6 @@ class InitRequest{
 
   static Future<ht.Response> post(String path,Object? body) async {
     String bearerHeader = (await LocalStorage.getStorage().read(key:"jwt"))??"";
-    print("JSON ENCODE ${jsonEncode(body)}");
     return await InitRequest.httpClient.post(Uri.parse(baseUrl+""+path),headers: {
       "Authorization":"Bearer $bearerHeader","Content-Type":"application/json"
     },body: jsonEncode(body));
@@ -22,7 +22,6 @@ class InitRequest{
 
   static Future<ht.Response> put(String path,Object? body) async {
     String bearerHeader = (await LocalStorage.getStorage().read(key:"jwt"))??"";
-    print("JSON ENCODE ${jsonEncode(body)}");
     return await InitRequest.httpClient.put(Uri.parse(baseUrl+""+path),headers: {
       "Authorization":"Bearer $bearerHeader","Content-Type":"application/json"
     },body: jsonEncode(body));
@@ -53,11 +52,10 @@ class InitRequest{
     if(response.statusCode >= 400){
       try{
         var decodedJson = jsonDecode(response.body);
-        var errorMessage = decodedJson["message"] == null? null : decodedJson["message"];
+        var errorMessage = (decodedJson["message"] as String?) == null? null : decodedJson["message"];
         throw Exception(errorMessage);
       } catch(e){
-        print(e);
-        throw Exception("Error Request");
+        throw e;
       }
     }
   }

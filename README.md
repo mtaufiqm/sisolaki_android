@@ -1,16 +1,13 @@
 # sisolaki
 
-SI SOLAKI
+# SISOLAKI Android
 
-## Getting Started
+# Build
+- flutter pub get
+- Change API Config in ./lib/helper/static_env.dart
+    - baseUrl1 untuk backend dart
+    - baseUrl2 untuk backend express-ts
+    //kemarin masih transisi belum diselesaikan
+- flutter build apk
+- atau per binary (ukuran lebih kecil): flutter build apk --split-per-abi
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.

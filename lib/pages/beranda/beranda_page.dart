@@ -109,7 +109,7 @@ class BerandaState extends State<BerandaPage> {
                                     child: RichText(
                                         text: TextSpan(
                                             text: "Apa Itu SISOLA KI?",
-                                            style: TextStyle(fontSize: 15,color: Colors.white)
+                                            style: TextStyle(fontSize: 15,color: Colors.white,fontFamily: "Avocado")
                                         )
                                     )
                                 ),
@@ -122,7 +122,7 @@ class BerandaState extends State<BerandaPage> {
                                               ),
                                               TextSpan(
                                                 text: "\n\"Sistem Informasi Best of Employee Laporan Kinerja Pegawai\"",
-                                                style: TextStyle(fontWeight: FontWeight.bold)
+                                                style: TextStyle(fontWeight: FontWeight.bold,fontFamily: "Avocado")
                                               )
                                             ],
                                             style: TextStyle(fontSize: 13.0,color: Colors.black87)
@@ -146,7 +146,7 @@ class BerandaState extends State<BerandaPage> {
                                       child: RichText(
                                           text: TextSpan(
                                               text: "Pengembangan",
-                                              style: TextStyle(fontSize: 15,color: Colors.white)
+                                              style: TextStyle(fontSize: 15,color: Colors.white,fontFamily: "Avocado")
                                           )
                                       )
                                   ),
@@ -154,7 +154,7 @@ class BerandaState extends State<BerandaPage> {
                                       child: RichText(
                                           text: TextSpan(
                                               text: "Aplikasi ini dikembangkan oleh Tim SDM BPS Provinsi Sulawesi Selatan",
-                                              style: TextStyle(fontSize: 13.0,color: Colors.black87)
+                                              style: TextStyle(fontSize: 13.0,color: Colors.black87,fontFamily: "Avocado")
                                           )
                                       )
                                   ),
@@ -230,15 +230,23 @@ class BerandaState extends State<BerandaPage> {
                                             child: RichText(
                                                 softWrap: true,
                                                 text: TextSpan(
-                                                    text: "Halo, ${this.pegawai.fullname}!",
-                                                    style: TextStyle(color: Colors.white,fontSize: 22.0,fontWeight: FontWeight.bold)
+                                                  children: [
+                                                    TextSpan(
+                                                        text: "Halo ",
+                                                        style: TextStyle(color: Colors.white,fontSize: 22.0,fontWeight: FontWeight.bold)
+                                                    ),
+                                                    TextSpan(
+                                                        text: "${(this.pegawai.fullname)}!",
+                                                        style: TextStyle(color: Colors.white,fontSize: 35.0,fontFamily: "Beverage")
+                                                    )
+                                                  ]
                                                 )
                                             )),
                                         SizedBox(height: 15.0),
                                         RichText(
                                             text: TextSpan(
                                                 text: "Selamat Datang di \"SISOLA KI\"",
-                                                style: TextStyle(color: Colors.white,fontSize: 18.0)
+                                                style: TextStyle(color: Colors.white,fontSize: 20.0,fontFamily: "Avocado")
                                             )
                                         ),
                                         Flexible(
@@ -273,7 +281,7 @@ class BerandaState extends State<BerandaPage> {
                                 overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
                                     text: "Employee Of The Month",
-                                    style: TextStyle(color: Colors.blue[500],fontSize: 20.0,fontWeight: FontWeight.bold)
+                                    style: TextStyle(color: Colors.blue[500],fontSize: 21.0,fontWeight: FontWeight.bold,fontFamily: "Avocado")
                                 )
                             )
                           ],

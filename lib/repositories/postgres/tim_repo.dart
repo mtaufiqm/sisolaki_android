@@ -10,6 +10,7 @@ class TimRepo {
   final String readDetailsByUuidUrl = "/api/tim/item/#1";
   final String insertTimSpesificToSpesificPegawaiUrl = "/api/pegawai/item/#1/tim";
   final String deteleTimToSpesificPegawaiUrl = "/api/pegawai/item/#1/tim";
+  final String deleteSpesificTimAndPegawaiUrl = "/api/tim/item/#1/pegawai/#2";
 
   Future<List<Tim>> readAll() async {
     var response = await InitRequest.get(this.readAllUrl);
@@ -60,6 +61,16 @@ class TimRepo {
 
   Future<void> deleteTimToSpesificPegawai(String pegawai) async {
     var response = await InitRequest.delete(this.deteleTimToSpesificPegawaiUrl.replaceFirst("#1", pegawai));
+    InitRequest.handleError(response);
+    try {
+      return;
+    } catch(err){
+      throw Exception(err);
+    }
+  }
+
+  Future<void> deleteSpesificTimAndPegawai(String tim, String pegawai) async {
+    var response = await InitRequest.delete(this.deleteSpesificTimAndPegawaiUrl.replaceFirst("#1", tim).replaceFirst("#2", pegawai));
     InitRequest.handleError(response);
     try {
       return;

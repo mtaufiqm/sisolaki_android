@@ -109,6 +109,7 @@ class EditCandidateData extends StatelessWidget {
                  },
                  controller: this.kjkController,
                  decoration: InputDecoration(
+                     hintText: "Kekurangan Jam Kerja",
                      border: OutlineInputBorder(
                          borderRadius: BorderRadius.all(Radius.circular(5.0))
                      ),
@@ -155,6 +156,7 @@ class EditCandidateData extends StatelessWidget {
                  },
                  controller: this.ckpController,
                  decoration: InputDecoration(
+                     hintText: "Capaian Kinerja Pegawai",
                      border: OutlineInputBorder(
                          borderRadius: BorderRadius.all(Radius.circular(5.0))
                      ),

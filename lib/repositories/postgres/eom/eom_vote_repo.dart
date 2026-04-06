@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:intl/intl.dart';
+import 'package:sisolaki/helper/datetime_helper.dart';
 import 'package:sisolaki/helper/init_request.dart';
 import 'package:sisolaki/models/eom/eom_penilaian.dart';
 import 'package:sisolaki/models/eom/eom_vote.dart';
@@ -9,6 +11,7 @@ class EomVoteRepo {
   final String updateByPenilaianAndVoterUrl = "/api/eom_penilaian/item/#1/vote/voter/username/#2";
 
   final String readDetailsByPenilaianUrl = "/api/eom_penilaian/item/#1/vote";
+  final String downloadAllReportExcelByPenilaianUrl = "/api/eom_penilaian/item/#1/vote/all/export/excel";
 
 
   Future<EomVoteDetails> readDetailsByPenilaianAndVoterUsername(String penilaian_uuid, String username) async {
@@ -55,6 +58,18 @@ class EomVoteRepo {
       throw Exception("Invalid JSON Body");
     }
     return EomVote.fromJson(jsonBody);
+  }
+
+  Future<Map<String,dynamic>> downloadAllReportExcelByPenilaian(String penilaian) async {
+    var response = await InitRequest.get(this.downloadAllReportExcelByPenilaianUrl.replaceFirst("#1", penilaian));
+    InitRequest.handleError(response);
+    var bytesResponse = response.bodyBytes;
+    var currenttime = DateTimeHelper.getDateTimeMakkassarTime();
+    String current_yyyymmdd = DateFormat("yyyyMMdd").format(currenttime);
+    return {
+      "bytes":bytesResponse,
+      "filename":"VoteSisolaki_${current_yyyymmdd}.xlsx"
+    };
   }
 
 
